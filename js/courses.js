@@ -20,6 +20,21 @@ export const COURSES = [
     ]
   },
   {
+    id: 'arcade', name: 'Arcade Cardio', tag: 'Schwitzen in Spielwelten', focus: 'Spaß & Ausdauer', intensity: 2, rest: 10,
+    grad: ['#8b5cff', '#ff4fa3'], icon: 'star',
+    desc: 'Acht Arcade-Spiele als Workout: rennen, springen, fliegen, abwehren.',
+    tracks: [
+      t('freeze', 50, [1, 2], 'Warm tanzen', 'Tanz dich locker, bei Stopp einfrieren.'),
+      t('slice', 55, [2, 3], 'Obst Samurai', 'Große, schnelle Schläge!'),
+      t('race', 50, [3, 4], 'Sprint Duell', 'Knie hoch, überhol die Bots!'),
+      t('keeper', 55, [3, 4], 'Im Tor', 'Strecken und springen!'),
+      t('flap', 55, [3, 4], 'Flatter Flug', 'Kräftig mit den Armen schlagen.'),
+      t('jungle', 70, [4, 5], 'Dschungel-Gipfel', 'Springen, ducken, ausweichen!'),
+      t('keepy', 55, [3, 4], 'Ballon Ballett', 'Alles in der Luft halten.'),
+      t('echo', 50, [1, 2], 'Cool-down', 'Ruhig atmen und merken.')
+    ]
+  },
+  {
     id: 'combat', name: 'Combat Blast', tag: 'Boxen & Kicken', focus: 'Kampf-Cardio', intensity: 3, rest: 12,
     grad: ['#ff2e4d', '#8b5cff'], icon: 'hand',
     desc: 'Schlag- und Kick-Kombinationen in neun Tracks mit zwei Puls-Gipfeln.',

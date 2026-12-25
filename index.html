@@ -246,6 +246,72 @@
   .hist .r{margin-left:auto;text-align:right;font-weight:800;font-size:15px;line-height:1.25}
   .hist .r em{font-style:normal;color:var(--yellow)}
   .empty{text-align:center;color:var(--muted);font-weight:700;margin-top:60px;font-size:16px;line-height:1.5}
+
+  /* ---------- Spielebibliothek ---------- */
+  :root{--bg:#120b2e;--card:#231a4a;--card2:#33286a;--muted:#b3a9dc;--line:rgba(255,255,255,.1)}
+  .tab{background:linear-gradient(180deg,#2a1670 0%,#150c38 46%,#0f0828 100%)}
+  .tab::before{background:radial-gradient(40% 50% at 25% 25%,rgba(255,107,214,.28),transparent 70%),radial-gradient(40% 50% at 78% 18%,rgba(30,167,255,.3),transparent 70%),radial-gradient(45% 55% at 55% 65%,rgba(255,194,26,.12),transparent 70%)}
+  #home .wrap,#history .wrap,#me .wrap{position:relative}
+  #home .wrap{max-width:1180px}
+  .handbtn{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:11px 16px;border-radius:22px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--line);font-weight:800;font-size:16.5px;text-align:left;line-height:1.15}
+  .handbtn small{display:block;font-size:13px;color:var(--muted);font-weight:700}
+  .handbtn svg{width:32px;height:32px;color:var(--yellow);flex:none}
+  .handbtn .sw{margin-left:auto}
+  .handbtn.on .sw{background:var(--yellow)} .handbtn.on .sw::after{left:25px}
+  .spot{position:relative;display:block;width:100%;height:clamp(210px,32vh,330px);border-radius:32px;overflow:hidden;margin-top:14px;text-align:left;background-size:cover;background-position:center;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .spot::after,.gt .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(18,8,46,.85))}
+  .spot > div{position:absolute;left:20px;right:20px;bottom:16px;z-index:1}
+  .spot small{background:var(--yellow);color:var(--ink);padding:2px 11px;border-radius:99px;font-weight:800;font-size:13px}
+  .spot h2{margin:4px 0 0;font-size:clamp(32px,8vw,48px);font-weight:800;line-height:1}
+  .spot p{margin:2px 0 0;font-size:16px;font-weight:700;opacity:.95}
+  .shelf{display:flex;gap:14px;overflow-x:auto;margin:0 -16px;padding:4px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .shelf::-webkit-scrollbar{display:none}
+  .gt{position:relative;flex:none;width:clamp(158px,42vw,232px);text-align:left;border-radius:24px;background:var(--card);overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+  .gt:active{transform:scale(.97)}
+  .gt .im{display:block;position:relative;width:100%;aspect-ratio:3/2;background-size:cover;background-position:center}
+  .gt .im::after{background:linear-gradient(180deg,transparent 65%,rgba(18,8,46,.35))}
+  .gt b{display:block;font-size:17px;font-weight:800;line-height:1.1;padding:8px 12px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gt i{display:flex;gap:8px;font-style:normal;font-size:13px;font-weight:700;color:var(--muted);padding:1px 12px 9px}
+  .mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+  .mixb{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:26px;text-align:left;color:#fff;box-shadow:0 12px 28px rgba(0,0,0,.35);transition:transform .16s}
+  .mixb:active{transform:scale(.97)}
+  .mixb span{font-size:42px;line-height:1} .mixb b{display:block;font-size:22px;font-weight:800;line-height:1.05} .mixb small{font-size:14px;font-weight:700;opacity:.95}
+  .hov{outline:5px solid var(--yellow);outline-offset:3px;transform:scale(1.04)}
+  .em{font-size:23px;line-height:1}
+  #handCur{position:fixed;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;z-index:30;pointer-events:none;display:none;filter:drop-shadow(0 5px 12px rgba(0,0,0,.5))}
+  #handCur svg{position:absolute;inset:0;width:76px;height:76px}
+  #handCur .h{color:#fff;inset:17px;width:42px;height:42px}
+  #mirror{position:fixed;right:14px;bottom:calc(14px + var(--safe-b));width:104px;height:78px;border-radius:18px;z-index:6;display:none;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 8px 22px rgba(0,0,0,.5);background:#000;pointer-events:none}
+
+  /* ---------- Spielblatt, Mehrspieler ---------- */
+  .ghero{position:relative;width:100%;height:clamp(230px,40vh,420px);background-size:cover;background-position:center;flex:none}
+  .ghero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,var(--bg))}
+  .gbody{width:100%;max-width:620px;padding:0 18px calc(110px + var(--safe-b));margin-top:-62px;position:relative;z-index:1}
+  .gbody h2{margin:0;font-size:42px;font-weight:800;line-height:1}
+  .gbody > p{margin:6px 0 14px;font-size:17px;font-weight:700;line-height:1.3;color:#e9e3ff}
+  .how{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 16px;font-weight:700;font-size:15.5px;line-height:1.3}
+  .how svg{width:34px;height:34px;color:var(--yellow);flex:none}
+  .pick{display:flex;gap:10px;margin-top:8px}
+  .pick button{flex:1;padding:10px 0 8px;border-radius:20px;background:var(--card);font-weight:800;font-size:26px;line-height:1.1;box-shadow:inset 0 0 0 1px var(--line)}
+  .pick button small{display:block;font-size:12.5px;color:var(--muted)}
+  .pick button.on{background:var(--yellow);color:var(--ink)} .pick button.on small{color:var(--ink)}
+  .lbl{font-weight:800;font-size:15px;color:var(--muted);margin-top:16px}
+  #pbar{position:fixed;left:0;right:0;top:calc(10px + var(--safe-t));display:none;justify-content:center;gap:8px;padding:0 10px;pointer-events:none}
+  #pbar.on{display:flex}
+  #pbar div{flex:1;max-width:190px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:4px 10px;font-weight:800;font-size:26px;line-height:1.1;color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),0 6px 16px rgba(0,0,0,.35);transition:transform .15s}
+  #pbar small{font-size:13px} #pbar .lead{transform:scale(1.08)}
+  #pbar .lead::before{content:"👑";font-size:18px}
+  #ptime{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + var(--safe-t));font-weight:800;font-size:22px;background:rgba(20,10,50,.6);border-radius:99px;padding:0 14px;display:none;pointer-events:none}
+  .arc #title{top:calc(92px + var(--safe-t));font-size:clamp(26px,7vw,40px)}
+  .multi #hud{display:none!important} .multi #title{top:calc(94px + var(--safe-t))}
+  .arc #brand{display:none!important}
+  .podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-top:10px}
+  .podium div{flex:1;max-width:130px;text-align:center;font-weight:800;font-size:16px;line-height:1.15}
+  .podium canvas{width:100%;height:130px;display:block}
+  .podium u{display:block;text-decoration:none;border-radius:18px 18px 0 0;font-size:32px;padding-top:8px;color:#fff}
+  .stand{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .stand span{padding:4px 14px;border-radius:99px;font-weight:800;font-size:20px}
+  @media (orientation:landscape) and (max-height:520px){#title{top:78px;font-size:30px} .cnt{font-size:80px!important} .spot{height:190px}}
 </style>
 </head>
 <body>
@@ -293,6 +359,7 @@
   </div>
   <div id="hTime">60s</div>
 </div>
+<div id="pbar"></div><div id="ptime"></div>
 <div id="title"></div>
 <div id="badge"></div>
 <div id="callout"></div>
@@ -305,7 +372,17 @@
     <div><h1 id="hello">FITTGAME</h1><p id="rank">Rookie</p></div>
     <div class="chip"><svg><use href="#i-flame"/></svg><span id="streak">0</span></div>
   </div>
-  <button class="pulsecard" id="pulseCard">
+  <button class="handbtn" id="handBtn"><svg><use href="#i-hand"/></svg><div>Handsteuerung<small id="handTxt">Hand heben und auf ein Spiel halten</small></div><span class="sw"></span></button>
+  <button class="spot" id="spot"></button>
+  <div class="mix">
+    <button class="mixb" id="mixBtn" style="background:linear-gradient(120deg,#ff4fa3,#ff8a3d)"><span>🏆</span><div><b>Party Mix</b><small>Turnier aus zufälligen Spielen, 1–4 Spieler</small></div></button>
+    <button class="mixb" id="luckyBtn" style="background:linear-gradient(120deg,#6a4bff,#1ea7ff)"><span>🎲</span><div><b>Überrasch mich</b><small>Ein Spiel per Zufall</small></div></button>
+  </div>
+  <div id="shelves"></div>
+  <h2 class="sec">Kurse <small>Training mit Ziel-Pulszonen</small></h2>
+  <div class="courses" id="courses"></div>
+  <h2 class="sec">Dein Training <small>letzte 7 Tage</small></h2>
+  <button class="pulsecard" id="pulseCard" style="margin-top:0">
     <svg class="heart"><use href="#i-heart"/></svg>
     <div><div class="num"><span id="pcBpm">--</span><small>bpm</small></div><div class="src" id="pcSrc"></div></div>
     <span class="go">Puls</span>
@@ -315,11 +392,6 @@
     <div class="tile"><b id="wKcal">0</b><span>Kalorien</span></div>
     <div class="tile"><b id="wMin">0</b><span>Minuten</span></div>
   </div>
-  <div class="cap">Deine letzten 7 Tage</div>
-  <h2 class="sec">Kurse <small>Tracks mit Ziel-Pulszonen</small></h2>
-  <div class="courses" id="courses"></div>
-  <h2 class="sec">Quick Games <small>1 bis 1,5 Minuten</small></h2>
-  <div class="games" id="games"></div>
 </div></section>
 
 <section id="history" class="screen tab"><div class="wrap">
@@ -334,6 +406,8 @@
   <div class="zt" id="zoneTable"></div>
   <h2 class="sec">Pulsmessung</h2>
   <div id="pulseSetup"></div>
+  <h2 class="sec">Auf dem Fernseher spielen</h2>
+  <div class="rowc" style="margin-top:0"><div><b>iPhone oder iPad als Konsole</b><small>Gerät quer unter den Fernseher stellen, Frontkamera zu euch. Bild per AirPlay (Kontrollzentrum → Bildschirmsynchronisierung) oder HDMI-Adapter übertragen. Zu zweit etwa 2,5 m Abstand, zu viert 3–4 m.</small></div></div>
   <h2 class="sec">Einstellungen</h2>
   <div class="rowc"><div><b>Coach-Stimme</b><small>Sagt Tracks, Pulszonen und Motivation an</small></div><button class="sw" id="swCoach"></button></div>
   <div class="rowc"><div><b>Ton &amp; Musik</b><small>Soundeffekte und Beat</small></div><button class="sw" id="swSound"></button></div>
@@ -356,6 +430,7 @@
   <div class="bpm"><svg><use href="#i-heart"/></svg><span id="restBpm">--</span></div>
   <div class="lab">Gleich geht's weiter mit</div>
   <div><div class="next" id="restNext"></div></div>
+  <div class="stand" id="restStand"></div>
 </section>
 
 <section id="results" class="screen"><div class="wrap" id="resBody"></div></section>
@@ -370,6 +445,9 @@
 
 <section id="overlay" class="screen"></section>
 
+<canvas id="mirror" width="208" height="156"></canvas>
+<div id="handCur"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="33" fill="#1ea7ff" stroke="#fff" stroke-width="4"/><circle id="dwell" cx="38" cy="38" r="33" fill="none" stroke="#ffd500" stroke-width="8" stroke-linecap="round" stroke-dasharray="207.4" stroke-dashoffset="207.4" transform="rotate(-90 38 38)"/></svg><svg class="h"><use href="#i-hand"/></svg></div>
+
 <button id="quit" class="ctrl" aria-label="Beenden">✕</button>
 <button id="mute" class="ctrl" aria-label="Ton an/aus">🔊</button>
 
@@ -377,6 +455,11 @@
 import { Pulse, PulseSession, profile, saveProfile, ZONES, zoneCol, zoneOf, zoneRange, maxHr, kcalPerMin } from './js/pulse.js';
 import { Progress } from './js/progress.js';
 import { COURSES, courseSecs, courseMins } from './js/courses.js';
+import { E } from './js/env.js';
+import { Players, SKINS, artPose } from './js/players.js';
+import { Scene, drawFigure as drawAvatar, emoji as drawEmoji } from './js/arcade.js';
+import { GAMES_A } from './js/games-a.js';
+import { GAMES_B } from './js/games-b.js';
 // ================================================================
 //  FITTGAME: Body-Tracking-Fitnessspiele (MediaPipe Pose + WebAudio)
 // ================================================================
@@ -491,7 +574,7 @@ const Music = {
   on: false, step: 0, next: 0, timer: null, bpm: 124, intensity: 0,
   start(bpm = 124){
     const c = Audio.ctx; if (!c || this.on) return;
-    this.bpm = bpm; this.on = true; this.step = 0; this.next = c.currentTime + 0.05;
+    this.bpm = bpm; this.on = true; this.step = 0; this.next = this.t0 = c.currentTime + 0.05;
     this.timer = setInterval(() => this.schedule(), 25);
   },
   stop(){ this.on = false; clearInterval(this.timer); },
@@ -535,11 +618,10 @@ const Music = {
 // ================================================================
 //  KAMERA + POSE-TRACKING
 // ================================================================
-let landmarker = null, camReady = false, lastVideoTime = -1, prevPts = null;
+let landmarker = null, camReady = false, lastVideoTime = -1, poseCount = 1, lobbyN = 0;
 let body = null;          // aktuelle Körperdaten in Bildschirm-Koordinaten (gespiegelt)
 let lastSeen = 0;
-let motion = 0, lastDetectT = 0;   // Bewegungsintensität in Körperlängen pro Sekunde (für die Puls-Schätzung)
-const MOTION_PTS = [0, 15, 16, 23, 24, 25, 26, 27, 28];
+let motion = 0;   // Bewegungsintensität in Körperlängen pro Sekunde (für die Puls-Schätzung)
 
 async function startCamera(){
   if (camReady) return;
@@ -553,6 +635,11 @@ async function startCamera(){
   camReady = true;
 }
 
+// Anzahl gleichzeitig erkannter Personen (1–4)
+function setPoses(n){
+  if (Players.n !== n) Players.setCount(n);
+  if (landmarker && poseCount !== n){ poseCount = n; landmarker.setOptions?.({ numPoses: n }); }
+}
 async function loadModel(){
   if (landmarker) return;
   const { FilesetResolver, PoseLandmarker } = await import(`${MP_URL}/vision_bundle.mjs`);
@@ -575,31 +662,14 @@ function detect(){
   lastVideoTime = video.currentTime;
   let res;
   try { res = landmarker.detectForVideo(video, performance.now()); } catch { return; }
-  const lms = res?.landmarks?.[0];
-  if (!lms){ body = null; prevPts = null; motion *= 0.9; return; }
   const r = coverRect();
-  const pts = lms.map((l, i) => {
-    let x = W - (r.dx + l.x * r.w), y = r.dy + l.y * r.h;
-    if (prevPts){ const p = prevPts[i]; x = p.x + (x - p.x) * 0.65; y = p.y + (y - p.y) * 0.65; }
-    return { x, y, v: l.visibility ?? 1 };
-  });
-  const sh = mid(pts[11], pts[12]), hp = mid(pts[23], pts[24]);
-  const T = Math.max(30, dist(sh, hp));
-  const nowT = performance.now() / 1000, dtD = clamp(nowT - lastDetectT, 0.01, 0.2); lastDetectT = nowT;
-  if (prevPts){
-    const sp = MOTION_PTS.reduce((a, i) => a + dist(pts[i], prevPts[i]), 0) / MOTION_PTS.length / T / dtD;
-    motion += (Math.min(sp, 6) - motion) * 0.12;
-  }
-  prevPts = pts;
-  body = {
-    P: pts, sh, hp, T, SW: Math.max(20, dist(pts[11], pts[12])),
-    nose: pts[0], lw: pts[15], rw: pts[16], le: pts[13], re: pts[14],
-    ls: pts[11], rs: pts[12], lh: pts[23], rh: pts[24], lk: pts[25], rk: pts[26], la: pts[27], ra: pts[28],
-    core: sh.v > 0.5 && hp.v > 0.5,
-    legs: pts[25].v > 0.4 && pts[26].v > 0.4,
-    feet: pts[27].v > 0.4 && pts[28].v > 0.4
-  };
-  if (body.core) lastSeen = performance.now();
+  const dets = (res?.landmarks || []).map(lms => lms.map(l => ({ x: W - (r.dx + l.x * r.w), y: r.dy + l.y * r.h, v: l.visibility ?? 1 })));
+  if (phase === 'calib' && Players.n > 1) lobbyN = Players.lobby(dets); else Players.track(dets);
+  // Spieler 1 steuert auch die Fitness-Spiele, den Coach und die Puls-Schätzung
+  const p = Players.all[0];
+  body = performance.now() / 1000 - p.lastT < 0.25 ? p.body : null;
+  motion = body ? p.motion : motion * 0.9;
+  if (Players.active.some(q => q.seen && q.body.core)) lastSeen = performance.now();
 }
 
 // Gliedmaßen: Hände/Füße als Mittelpunkt mehrerer Landmarks (L = links aus Sicht der Person = links am Bildschirm)
@@ -1460,8 +1530,24 @@ GAMES.push({
 // ================================================================
 //  ABLAUF: Start → Kurs wählen → Kalibrieren → Tracks (mit Pausen) → Auswertung
 // ================================================================
+for (const g of [...GAMES_A, ...GAMES_B]) GAMES.push({ needs: 'core', limbs: [], icon: 'star', ...g, arcade: true });
 const GAME = Object.fromEntries(GAMES.map(g => [g.id, g]));
-const QUICK_ORDER = ['punch', 'kick', 'smash', 'wall', 'jacks', 'sprint', 'squat', 'pose'];
+Object.defineProperties(E, Object.getOwnPropertyDescriptors({
+  get ctx(){ return ctx; }, get W(){ return W; }, get H(){ return H; }, get S(){ return S; }, get game(){ return game; },
+  FONT, Audio, Music, good, bad, burst, words, rings, setTitle, iconHand,
+  shake(v){ shake = v; }, flash(c){ flash = 1; flashColor = c; },
+  beatTime(){ return Music.on && Audio.ctx?.state === 'running' ? Audio.ctx.currentTime - Music.t0 : null; }
+}));
+// Regale der Spielebibliothek
+const SHELVES = [
+  ['Party & Familie', 'zusammen am besten', ['slice', 'mole', 'paint', 'hockey', 'balloons', 'keepy']],
+  ['Sport', 'Tore, Körbe, Kegel', ['keeper', 'hoops', 'bowling', 'penalty', 'tennis', 'race', 'ski']],
+  ['Arcade', 'Highscore jagen', ['jungle', 'flap', 'astro', 'catch', 'smash']],
+  ['Tanz & Köpfchen', 'Takt und Gedächtnis', ['beat', 'freeze', 'echo', 'pose']],
+  ['Fitness', 'mit echtem Kamerabild', ['punch', 'kick', 'wall', 'jacks', 'sprint', 'squat']]
+];
+const FIT_ART = { punch: ['punch', ['🥊', '💥']], kick: ['kick', ['🦶', '💥']], smash: ['slash', ['👾', '⚽', '💣']], wall: ['squat', ['🧱', '⚠️']], jacks: ['jack', ['⭐', '⭐']],
+  sprint: ['run', ['👟', '💨']], squat: ['squat', ['🏋️', '⚡']], pose: ['cheer', ['🧘', '✨']] };
 const SHORT = new URLSearchParams(location.search).has('short') ? 0.15 : 1;   // Testmodus (?short): stark verkürzte Tracks
 const TABS = ['home', 'history', 'me'];
 const icon = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24"><use href="#i-${n}"/></svg>`;
@@ -1484,6 +1570,23 @@ function playUI(on){
   $('#hud').classList.toggle('on', on); $('#brand').style.display = on ? 'flex' : 'none';
   if (!on) setTitle('');
 }
+// ---------- Vorschaubilder ----------
+const thumbs = {};
+function thumb(g, wide = false){
+  const key = g.id + wide, i = GAMES.indexOf(g); if (thumbs[key]) return thumbs[key];
+  const cv = document.createElement('canvas'), w = wide ? 1000 : 480, h = 320, z = wide ? 1.6 : 1, c = cv.getContext('2d'); cv.width = w * z; cv.height = h * z; c.scale(z, z);
+  const mx = wide ? w * .7 : w / 2;                       // breites Bild: Figur rechts, Platz für den Titel links
+  const a = g.art || { scene: 'gym', pose: FIT_ART[g.id][0], props: FIT_ART[g.id][1] };
+  Scene[a.scene](1.3 + i, w, h, c);
+  if (!g.art){ const r = c.createRadialGradient(w / 2, h * .5, 10, w / 2, h * .5, h * .8); r.addColorStop(0, g.col + 'cc'); r.addColorStop(1, g.col + '11'); c.fillStyle = r; c.fillRect(0, 0, w, h); }
+  const spots = [[.17, .3, 92, -.2], [.84, .27, 84, .25], [.83, .72, 74, -.15], [.15, .74, 66, .2]];
+  a.props.forEach((e, k) => drawEmoji(e, mx + (spots[k][0] - .5) * 480, spots[k][1] * h, spots[k][2], spots[k][3], c));
+  c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(mx, h * .95, 90, 13, 0, 0, 7); c.fill();
+  drawAvatar(artPose(a.pose), SKINS[i % 4], mx, h * .6, 64, c);
+  return thumbs[key] = cv.toDataURL('image/jpeg', .86);
+}
+const gi = g => g.emoji ? `<span class="em">${g.emoji}</span>` : icon(g.icon);
+
 function inGameButtons(on){ $('#quit').style.display = $('#mute').style.display = on ? 'block' : 'none'; }
 
 // Coach-Stimme (Sprachausgabe des Geräts)
@@ -1520,21 +1623,91 @@ function renderHome(){
       ${icon(c.icon, 'art')}<span class="tagl">${c.focus}</span><h3>${c.name}</h3><p>${c.tag}</p>
       <div class="meta"><span>${icon('clock', 'i')}${courseMins(c)} min</span>${flames(c.intensity)}<span>${c.tracks.length} Tracks</span>${Progress.best(c.id) ? `<span>${icon('zap', 'i')}${Progress.best(c.id)}</span>` : ''}</div>
     </button>`).join('');
-  $('#games').innerHTML = QUICK_ORDER.map(id => { const g = GAME[id], best = Progress.best('g-' + id);
-    return `<button class="game" data-g="${id}"><div class="ic" style="background:${g.col};--glow:${g.col}55">${icon(g.icon)}</div>
-      <div><b>${g.name}</b><span>${mmss(g.dur)} min${best ? ' · ⚡ ' + best : ''}</span></div></button>`; }).join('');
+  $('#shelves').innerHTML = SHELVES.map(([n, sub, ids]) => `<h2 class="sec">${n} <small>${sub}</small></h2><div class="shelf">${ids.map(id => { const g = GAME[id], best = Progress.best('g-' + id);
+    return `<button class="gt" data-g="${id}"><span class="im" style="background-image:url(${thumb(g)})"></span><b>${g.name}</b><i><span>${g.players > 1 ? `👥 1–${g.players}` : '👤 1'}</span>${best ? `<span>⚡ ${best}</span>` : `<span>${mmss(g.dur)} min</span>`}</i></button>`; }).join('')}</div>`).join('');
+  const day = Math.floor(Date.now() / 864e5), g = spotGame(day);
+  $('#spot').style.backgroundImage = `url(${thumb(g, innerWidth > 620)})`; $('#spot').dataset.g = g.id;
+  $('#spot').innerHTML = `<div><small>Spiel des Tages</small><h2>${g.name}</h2><p>${g.desc}</p></div>`;
+  $('#handBtn').classList.toggle('on', nav.on);
   updatePulseCard();
 }
 $('#courses').addEventListener('click', e => { const c = e.target.closest('.course'); if (c){ Audio.init(); Audio.ui(); openCourse(COURSES.find(x => x.id === c.dataset.c)); } });
-$('#games').addEventListener('click', e => { const b = e.target.closest('.game'); if (b) startRun(quickDef(GAME[b.dataset.g])); });
+const spotGame = day => { const l = SHELVES.flatMap(x => x[2]); return GAME[l[day * 5 % l.length]]; };
+$('#shelves').addEventListener('click', e => { const b = e.target.closest('.gt'); if (b){ Audio.init(); Audio.ui(); openGame(GAME[b.dataset.g]); } });
+$('#spot').onclick = () => { Audio.init(); Audio.ui(); openGame(GAME[$('#spot').dataset.g]); };
+$('#luckyBtn').onclick = () => { Audio.init(); Audio.ui(); openGame(pick(GAMES)); };
+$('#mixBtn').onclick = () => { Audio.init(); Audio.ui(); openMix(); };
+$('#handBtn').onclick = () => { Audio.init(); Audio.ui(); setNav(!nav.on); };
 $('#pulseCard').onclick = () => { Audio.init(); Audio.ui(); openTab('me'); $('#pulseSetup').scrollIntoView({ block: 'center' }); };
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ Audio.init(); Audio.ui(); openTab(b.dataset.tab); } });
 function openTab(id){
   if (id === 'home') renderHome(); if (id === 'history') renderHistory(); if (id === 'me') renderMe();
   show(id);
 }
-const quickDef = g => ({ id: 'g-' + g.id, name: g.name, quick: true, rest: 0, icon: g.icon, grad: [g.col, g.col],
-  tracks: [{ game: g.id, dur: g.dur, zone: [3, 4], name: g.name, cue: g.desc }] });
+const quickDef = (g, n = 1) => ({ id: (n > 1 ? 'mp-' : 'g-') + g.id, name: g.name, quick: true, players: n, rest: 0, icon: g.icon, emoji: g.emoji, grad: [g.col, g.col],
+  tracks: [{ game: g.id, dur: g.dur, zone: [3, 4], name: g.name, cue: g.how || g.desc }] });
+
+// ---------- Spielblatt: Beschreibung + Spielerzahl ----------
+let wantPlayers = store.get('players', 1);
+const plHtml = max => `<div class="lbl">Wie viele spielen mit?</div><div class="pick" id="plPick">${Array.from({ length: max }, (_, i) => `<button data-n="${i + 1}" class="${Math.min(wantPlayers, max) === i + 1 ? 'on' : ''}">${i + 1}<small>${i ? 'Spieler' : 'Solo'}</small></button>`).join('')}</div>`;
+function bindPick(){ const el = $('#plPick'); if (el) el.onclick = e => { const b = e.target.closest('button'); if (!b) return; Audio.ui(); wantPlayers = +b.dataset.n; store.set('players', wantPlayers); el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }; }
+function openGame(g){
+  const best = Progress.best('g-' + g.id), max = g.players || 1;
+  $('#sheet').innerHTML = `<button class="x" id="sheetX">✕</button><div class="ghero" style="background-image:url(${thumb(g, innerWidth > 620)})"></div>
+    <div class="gbody"><h2>${g.name}</h2><p>${g.desc}</p>
+      <div class="how">${icon(g.arcade ? 'swipe' : g.icon)}<div>${g.how || 'Deine Bewegungen werden direkt im Kamerabild erkannt. Handy hochkant, ganzer Körper im Bild.'}</div></div>
+      ${max > 1 ? plHtml(max) : ''}
+      <div class="meta" style="margin-top:16px"><span>${icon('clock', 'i')}${mmss(g.dur)} min</span>${best ? `<span>${icon('zap', 'i')}Rekord ${best}</span>` : ''}</div>
+      ${max > 1 ? '<p class="note">Zu mehreren: Gerät quer stellen und nebeneinander aufstellen, sodass alle ganz im Bild sind. Wer links steht, ist Spieler 1.</p>' : ''}</div>
+    <div class="cta"><button class="btn wide" id="sheetGo">Spielen</button></div>`;
+  $('#sheetX').onclick = () => { Audio.ui(); openTab('home'); }; bindPick();
+  $('#sheetGo').onclick = () => startRun(quickDef(g, Math.min(wantPlayers, max)));
+  show('sheet'); $('#sheet').scrollTop = 0;
+}
+function openMix(){
+  let rounds = 5;
+  $('#sheet').innerHTML = `<button class="x" id="sheetX">✕</button><div class="ghero" style="background-image:url(${thumb(GAME.slice, innerWidth > 620)})"></div>
+    <div class="gbody"><h2>Party Mix</h2><p>Zufällige Spiele hintereinander, je 45 Sekunden. Nach jeder Runde gibt es Punkte nach Platzierung, am Ende steht der Sieger auf dem Podest.</p>
+      ${plHtml(4)}<div class="lbl">Wie viele Runden?</div><div class="pick" id="rdPick">${[3, 5, 8].map(n => `<button data-n="${n}" class="${n === 5 ? 'on' : ''}">${n}<small>Spiele</small></button>`).join('')}</div></div>
+    <div class="cta"><button class="btn wide" id="sheetGo">Turnier starten</button></div>`;
+  $('#sheetX').onclick = () => { Audio.ui(); openTab('home'); }; bindPick();
+  $('#rdPick').onclick = e => { const b = e.target.closest('button'); if (!b) return; Audio.ui(); rounds = +b.dataset.n; $('#rdPick').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('#sheetGo').onclick = () => startRun(mixDef(rounds, wantPlayers));
+  show('sheet'); $('#sheet').scrollTop = 0;
+}
+function mixDef(rounds, n){
+  const l = GAMES.filter(g => g.arcade && g.players >= n).sort(() => Math.random() - .5).slice(0, rounds);
+  return { id: n > 1 ? 'mp-mix' : 'mix' + rounds, name: 'Party Mix', players: n, mix: true, rest: 9, icon: 'star', emoji: '🏆', grad: ['#ff4fa3', '#ff8a3d'], again: () => mixDef(rounds, n),
+    tracks: l.map(g => ({ game: g.id, dur: 45, zone: [3, 4], name: g.name, cue: g.how })) };
+}
+
+// ---------- Handsteuerung im Menü: Hand heben, auf einem Knopf halten ----------
+const nav = { on: false, el: null, t: 0, cool: 0, x: 0, y: 0, idle: 0 };
+async function setNav(on){
+  if (on && !(camReady && landmarker)){ if (!await prepareCamera()) return; }
+  nav.on = on; store.set('hands', on); nav.el = null; nav.cool = .6; if (on) setPoses(1); else hideNav();
+  $('#handBtn').classList.toggle('on', on); $('#handTxt').textContent = on ? 'Aktiv: Hand heben und kurz halten' : 'Hand heben und auf ein Spiel halten';
+}
+function hideNav(){ $('#handCur').style.display = $('#mirror').style.display = 'none'; nav.el?.classList.remove('hov'); nav.el = null; }
+function navFrame(dt){
+  detect(); Players.frame(dt);
+  const m = $('#mirror'), mc = m.getContext('2d'), vw = video.videoWidth || 4, vh = video.videoHeight || 3, k = Math.max(208 / vw, 156 / vh);
+  m.style.display = 'block'; mc.save(); mc.translate(208, 0); mc.scale(-1, 1); mc.drawImage(video, (208 - vw * k) / 2, (156 - vh * k) / 2, vw * k, vh * k); mc.restore();
+  const p = Players.all[0], b = p.body, cur = $('#handCur'); nav.cool = Math.max(0, nav.cool - dt);
+  let q = null;
+  if (p.seen && b.core) for (const [h, w] of [['l', b.lw], ['r', b.rw]]) if (w.v > 0.4 && w.y < b.hp.y - b.T * 0.3 && (!q || w.y < q.wy)) q = { ...p.ptr[h], wy: w.y };
+  if (!q){ cur.style.display = 'none'; nav.el?.classList.remove('hov'); nav.el = null; nav.t = 0; return; }
+  nav.x = q.x; nav.y = q.y; cur.style.display = 'block'; cur.style.transform = `translate(${q.x}px,${q.y}px)`;
+  const under = document.elementFromPoint(clamp(q.x, 1, W - 1), clamp(q.y, 1, H - 1)), el = under?.closest('button');
+  if (el !== nav.el){ nav.el?.classList.remove('hov'); nav.el = el; nav.t = 0; if (el){ el.classList.add('hov'); Audio.tick(); } }
+  if (el && !nav.cool) nav.t += dt;
+  $('#dwell').style.strokeDashoffset = 207.4 * (1 - Math.min(1, nav.t / 1.1));
+  if (el && nav.t >= 1.1){ nav.t = -1e9; nav.cool = .9; el.classList.remove('hov'); el.click(); return; }
+  // am Rand halten = scrollen
+  const scr = document.querySelector('.screen.on'), row = under?.closest('.shelf,.courses');
+  if (row && (q.x > W * .86 || q.x < W * .14)) row.scrollLeft += (q.x > W / 2 ? 1 : -1) * 620 * dt;
+  if (scr && (q.y > H * .84 || q.y < H * .13)) scr.scrollTop += (q.y > H / 2 ? 1 : -1) * 560 * dt;
+}
 
 // ---------- Kurs-Details ----------
 function openCourse(c){
@@ -1546,13 +1719,13 @@ function openCourse(c){
       <div class="meta"><span>${icon('clock', 'i')}${courseMins(c)} min</span>${flames(c.intensity)}<span>${icon('flame', 'i')}ca. ${kcal} kcal</span></div>
     </div>
     <div class="tracks">
-      ${c.tracks.map((t, i) => { const g = GAME[t.game]; return `<div class="trk"><i>${i + 1}</i><div class="ic" style="background:${g.col}">${icon(g.icon)}</div>
+      ${c.tracks.map((t, i) => { const g = GAME[t.game]; return `<div class="trk"><i>${i + 1}</i><div class="ic" style="background:${g.col}">${gi(g)}</div>
         <div><b>${t.name}</b><span>${g.name}</span></div><div class="r">${mmss(t.dur)}<br>${zoneChips(t.zone)}</div></div>`; }).join('')}
       <p class="note">Die farbigen Balken zeigen die Ziel-Pulszone pro Track. Bist du in der Zone, zählt jeder Treffer doppelt.
         Zwischen den Tracks gibt es ${c.rest} Sekunden Pause.</p>
     </div>
     <div class="cta"><button class="btn wide" id="sheetGo">Kurs starten</button></div>`;
-  $('#sheetX').onclick = () => { Audio.ui(); show('home'); };
+  $('#sheetX').onclick = () => { Audio.ui(); openTab('home'); };
   $('#sheetGo').onclick = () => startRun(c);
   show('sheet'); $('#sheet').scrollTop = 0;
 }
@@ -1561,8 +1734,8 @@ function openCourse(c){
 function renderHistory(){
   const h = Progress.history;
   $('#histList').innerHTML = h.length ? h.map((e, i) => `<button class="hist" data-i="${i}">
-      <div class="ic" style="background:${e.col || '#444'}">${icon(e.icon || 'zap')}</div>
-      <div><b>${esc(e.name)}</b><span>${new Date(e.date).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })} · ${mmss(e.secs)} min${e.partial ? ' · abgebrochen' : ''}</span></div>
+      <div class="ic" style="background:${e.col || '#444'}">${e.emoji ? `<span class="em">${e.emoji}</span>` : icon(e.icon || 'zap')}</div>
+      <div><b>${esc(e.name)}</b><span>${new Date(e.date).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })} · ${mmss(e.secs)} min${e.players ? ` · ${e.players.length} Spieler` : ''}${e.partial ? ' · abgebrochen' : ''}</span></div>
       <div class="r"><em>⚡ ${e.energy}</em><br>♥ ${e.pulse?.avg || '--'} · ${e.pulse?.kcal || 0} kcal</div></button>`).join('')
     : `<div class="empty">Noch keine Einheit.<br>Starte einen Kurs, dann siehst du hier Puls, Kalorien und Punkte.</div>`;
 }
@@ -1614,15 +1787,15 @@ $('#resetAll').onclick = () => { if (confirm('Level, Serie und Verlauf wirklich 
 $('#setupGo').onclick = () => { Audio.init(); Audio.ui(); saveProfile({ setup: true }); openTab('home'); };
 
 // ---------- Lauf starten ----------
-async function startRun(def){
-  Audio.init(); Audio.ui();
-  try { if (profile.coach) speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); } catch {}   // Sprachausgabe per Tipp freischalten
+async function prepareCamera(){
   try {
     if (!camReady || !landmarker){
       overlay(`<div><div class="spinner"></div><h2>Lädt…</h2><p>Kamera &amp; Body-Tracking werden gestartet.<br>Beim ersten Mal dauert das ein paar Sekunden.</p></div>`);
       await startCamera();
       await loadModel();
     }
+    overlay(''); if (store.get('hands', true)) nav.on = true;   // nach dem ersten Start bleibt das Menü per Hand bedienbar
+    return true;
   } catch (err){
     console.error(err);
     const https = NATIVE || location.protocol === 'https:' || location.hostname === 'localhost';
@@ -1631,20 +1804,27 @@ async function startRun(def){
       : NATIVE ? 'Bitte erlaube den Kamera-Zugriff: Einstellungen → FITTGAME → Kamera.' : 'Bitte erlaube den Kamera-Zugriff (Safari: aA → Website-Einstellungen → Kamera → Erlauben) und versuch es erneut.'}</p>
       <button class="btn" id="ovBack">Zurück</button></div>`);
     $('#ovBack').onclick = () => { overlay(''); openTab('home'); };
-    return;
+    return false;
   }
+}
+async function startRun(def){
+  Audio.init(); Audio.ui();
+  try { if (profile.coach) speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); } catch {}   // Sprachausgabe per Tipp freischalten
+  if (!await prepareCamera()) return;
+  hideNav(); Players.setCount(def.players || 1); setPoses(def.players || 1); lobbyN = 0; lastVideoTime = -1;
   overlay('');
   try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {}
   run = {
     def, idx: 0, session: new PulseSession(), energy: [], stateT: 0, said10: false,
     tracks: def.tracks.map(t => ({ ...t, dur: Math.max(6, Math.round(t.dur * SHORT)) })),
     rest: def.rest ? Math.max(4, Math.round(def.rest * SHORT)) : 0,
+    n: def.players || 1, rounds: [],
     needsLegs: def.tracks.some(t => GAME[t.game].needs === 'legs'),
     coach: { below: 0, above: 0, max: 0, inZone: false }
   };
   Object.assign(S, { score: 0, combo: 0, maxCombo: 0, hits: 0, misses: 0, mult: 1 });
   game = GAME[run.tracks[0].game];
-  base = null; calib = 0; phase = 'calib';
+  base = null; calib = 0; phase = 'calib'; hideNav();
   show(null); inGameButtons(true);
   Pulse.start(def.name);
 }
@@ -1659,10 +1839,12 @@ function setZoneTarget(z){ $('#hZbar').querySelectorAll('u').forEach((u, i) => u
 function beginTrack(i){
   run.idx = i; const t = run.tracks[i];
   game = GAME[t.game]; game.runDur = t.dur;
-  phase = 'play'; tLeft = t.dur; run.trackStart = S.score; run.said10 = false; S.combo = 0;
+  phase = 'play'; tLeft = t.dur; if (run.n > 1) S.score = 0; run.trackStart = S.score;
+  Players.active.forEach(p => { p.score = 0; p.combo = 0; });
+  document.body.classList.toggle('arc', !!game.arcade); document.body.classList.toggle('multi', run.n > 1); run.said10 = false; S.combo = 0;
   Object.assign(run.coach, { below: 0, above: 0, max: 0, inZone: false });
   particles.length = 0; words.length = 0; rings.length = 0;
-  show(null); playUI(true); if (i === 0) renderTrackbar(); setZoneTarget(t.zone);
+  show(null); playUI(true); if (i === 0) renderTrackbar(); setZoneTarget(t.zone); renderPbar(true);
   game.init();
   run.session.mark(t.name);
   Music.intensity = 0; Music.restart(game.bpm);
@@ -1670,7 +1852,23 @@ function beginTrack(i){
   say(run.tracks.length > 1 ? `${t.name}. ${t.cue}` : t.cue, true);
 }
 
+// Punktekarten bei mehreren Spielern
+function renderPbar(on){
+  on = on && run?.n > 1; $('#pbar').classList.toggle('on', on); $('#ptime').style.display = on ? 'block' : 'none';
+  if (on) $('#pbar').innerHTML = Players.active.map(p => `<div style="background:${p.skin.col}"><small>${p.skin.name}</small><span>0</span></div>`).join('');
+}
+function updatePbar(tl){
+  const best = Math.max(...Players.active.map(p => p.score));
+  Players.active.forEach((p, i) => { const d = $('#pbar').children[i], v = String(p.score); if (d.lastChild.textContent !== v) d.lastChild.textContent = v; d.classList.toggle('lead', best > 0 && p.score === best); });
+  $('#ptime').textContent = tl + 's';
+}
+// Platzierungspunkte: bei n Spielern bekommt der Erste n, der Letzte 1
+function scoreRound(){
+  const sc = Players.active.map(p => p.score); run.rounds.push({ name: run.tracks[run.idx].name, sc });
+  Players.active.forEach((p, i) => { p.party += run.n - sc.filter(v => v > sc[i]).length; });
+}
 function endTrack(){
+  if (run.n > 1) scoreRound();
   run.energy.push(S.score - run.trackStart);
   run.stats = game.stats();
   if (run.idx + 1 < run.tracks.length) beginRest(); else endRun(false);
@@ -1678,10 +1876,11 @@ function endTrack(){
 
 function beginRest(){
   const n = run.tracks[run.idx + 1], g = GAME[n.game];
-  phase = 'rest'; restT = run.rest; S.mult = 1; lastCount = -1;
+  phase = 'rest'; restT = run.rest; S.mult = 1; lastCount = -1; renderPbar(false);
+  $('#restStand').innerHTML = run.n > 1 ? [...Players.active].sort((a, b) => b.party - a.party).map(p => `<span style="background:${p.skin.col}">${p.skin.name} ${p.party}</span>`).join('') : '';
   playUI(false); Music.intensity = 0;
-  $('#restTitle').textContent = `Track ${run.idx + 1} von ${run.tracks.length} geschafft`;
-  $('#restNext').innerHTML = `<div class="ic" style="background:${g.col}">${icon(g.icon)}</div><div><b>${n.name}</b><span>${g.name} · ${mmss(n.dur)} · ${zoneText(n.zone)}</span></div>`;
+  $('#restTitle').textContent = `${run.def.mix ? 'Runde' : 'Track'} ${run.idx + 1} von ${run.tracks.length} geschafft`;
+  $('#restNext').innerHTML = `<div class="ic" style="background:${g.col}">${gi(g)}</div><div><b>${n.name}</b><span>${run.def.mix ? g.how : `${g.name} · ${mmss(n.dur)} · ${zoneText(n.zone)}`}</span></div>`;
   show('rest'); Audio.round(); Pulse.haptic('medium');
   say(`Pause. Gleich: ${n.name}.`, true);
 }
@@ -1693,25 +1892,32 @@ function starsFor(){
 
 const RATING = ['Guter Start!', 'Stark gemacht!', 'Mega Power!', 'LEGENDÄR!'];
 function endRun(partial){
-  if (phase === 'play' && partial) run.energy.push(S.score - run.trackStart);
+  if (phase === 'play' && partial){ run.energy.push(S.score - run.trackStart); if (run.n > 1) scoreRound(); }
   phase = 'results'; Music.stop(); Audio.finish(); S.mult = 1;
+  renderPbar(false); document.body.classList.remove('arc', 'multi'); nav.cool = 1.5;
   playUI(false); inGameButtons(false); $('#trackbar').classList.remove('on');
-  const pulse = run.session.summary(), d = run.def;
-  const entry = { id: d.id, name: d.name, quick: !!d.quick, icon: d.icon, col: d.grad[0], secs: pulse.secs, energy: S.score, maxCombo: S.maxCombo,
+  const pulse = run.session.summary(), d = run.def, multi = run.n > 1;
+  // geschätzter Puls lässt sich bei mehreren Spielern niemandem zuordnen
+  if (multi && pulse.estimated) Object.assign(pulse, { avg: 0, max: 0, kcal: 0, points: 0, samples: [], zoneSecs: [0, 0, 0, 0, 0, 0] });
+  const total = multi ? run.energy.reduce((a, b) => a + b, 0) : S.score, secs = Math.round(run.tracks.slice(0, run.energy.length).reduce((a, t) => a + t.dur, 0) - (partial ? Math.max(0, tLeft) : 0));
+  const entry = { id: d.id, name: d.name, quick: !!d.quick, icon: d.icon, emoji: d.emoji, col: d.grad[0], secs: Math.max(secs, pulse.secs), energy: total,
+    players: multi ? Players.active.map((p, i) => ({ s: p.slot, pts: run.rounds.length > 1 ? p.party : run.rounds[0]?.sc[i] ?? 0 })) : null, rounds: multi ? run.rounds : null, maxCombo: S.maxCombo,
     stars: partial ? 0 : starsFor(), partial: !!partial, pulse,
     tracks: run.tracks.slice(0, run.energy.length).map((t, i) => ({ name: t.name, game: t.game, energy: run.energy[i] })) };
   const res = Progress.add(entry);
   Pulse.stop({ name: d.name, energy: entry.energy, kcal: pulse.kcal });
   renderResults(entry, res, run.def);
   show('results'); $('#results').scrollTop = 0;
-  say(partial ? 'Einheit gespeichert.' : `${d.quick ? 'Runde' : 'Kurs'} geschafft! ${entry.energy} Energie und ${pulse.kcal} Kalorien.`, true);
-  run = null;
+  say(partial ? 'Einheit gespeichert.' : multi ? winnerText(entry.players) : `${d.quick ? 'Runde' : 'Kurs'} geschafft! ${entry.energy} Energie und ${pulse.kcal} Kalorien.`, true);
+  run = null; setPoses(1);
   try { wakeLock?.release(); } catch {} wakeLock = null;
 }
+const winnerText = pl => { const m = Math.max(...pl.map(p => p.pts)), w = pl.filter(p => p.pts === m).map(p => SKINS[p.s].name); return w.length > 1 ? `Unentschieden: ${w.join(' und ')}!` : `${w[0]} gewinnt!`; };
 
 function toHome(){
   phase = 'home'; Music.stop(); run = null; game = null; S.mult = 1;
   try { speechSynthesis.cancel(); } catch {}
+  setPoses(1); renderPbar(false); document.body.classList.remove('arc', 'multi'); nav.cool = 1;
   playUI(false); inGameButtons(false); $('#trackbar').classList.remove('on'); overlay('');
   Pulse.idle(); openTab('home');
   try { wakeLock?.release(); } catch {} wakeLock = null;
@@ -1731,10 +1937,11 @@ function renderResults(e, res, againDef){
   const p = e.pulse || { samples: [], zoneSecs: [0, 0, 0, 0, 0, 0], avg: 0, max: 0, kcal: 0, points: 0, inTarget: 0, secs: 0 };
   const total = Math.max(1, p.zoneSecs.reduce((a, b) => a + b, 0));
   $('#resBody').innerHTML = `
-    <div class="rhead"><small>${e.quick ? 'Quick Game' : 'Kurs'}${e.partial ? ' · abgebrochen' : ''} · ${mmss(e.secs)} min</small>
+    <div class="rhead"><small>${e.quick ? 'Spiel' : e.players || /^mix/.test(e.id) ? 'Turnier' : 'Kurs'}${e.partial ? ' · abgebrochen' : ''} · ${mmss(e.secs)} min</small>
       <h2>${esc(e.name)}</h2>
-      ${e.partial ? '' : `<div class="stars">${[0, 1, 2].map(i => `<span class="${i < e.stars ? '' : 'off'}">⭐</span>`).join('')}</div>`}</div>
-    <div class="big3">
+      ${e.players ? `<div style="font-weight:800;font-size:22px;margin-top:4px">${winnerText(e.players)}</div>` : e.partial ? '' : `<div class="stars">${[0, 1, 2].map(i => `<span class="${i < e.stars ? '' : 'off'}">⭐</span>`).join('')}</div>`}</div>
+    ${e.players ? podiumHtml(e) : ''}
+    <div class="big3" ${e.players && !p.avg ? 'style="display:none"' : ''}>
       <div class="tile">${icon('bolt')}<b>${e.energy}</b><span>Energie</span></div>
       <div class="tile"><span style="color:var(--red)">${icon('heart')}</span><b>${p.points}</b><span>Pulspunkte</span></div>
       <div class="tile"><span style="color:var(--orange)">${icon('flame')}</span><b>${p.kcal}</b><span>kcal</span></div>
@@ -1742,20 +1949,26 @@ function renderResults(e, res, againDef){
     ${res ? `<div class="xp"><div class="l"><span>Level ${res.after.level} · ${res.after.rank}</span><em>+${res.xp} XP</em></div><div class="bar"><s id="xpBar" style="width:${res.levelUp ? 0 : res.before.pct * 100}%"></s></div>
       ${res.levelUp ? `<div class="lvup">LEVEL UP! Du bist jetzt Level ${res.after.level}</div>` : ''}
       ${res.isBest && res.prevBest ? `<div class="lvup" style="background:var(--teal)">Neuer Rekord! Vorher ${res.prevBest}</div>` : ''}</div>` : ''}
-    <div class="panel"><h4>Puls${p.estimated ? ' (geschätzt)' : ''} <em>Ø ${p.avg || '--'} · max ${p.max || '--'} bpm</em></h4><canvas id="rChart"></canvas></div>
+    ${e.players && !p.avg ? '' : `<div class="panel"><h4>Puls${p.estimated ? ' (geschätzt)' : ''} <em>Ø ${p.avg || '--'} · max ${p.max || '--'} bpm</em></h4><canvas id="rChart"></canvas></div>
     <div class="panel"><h4>Zeit in den Zonen <em>${Math.round(p.inTarget * 100)} % in der Zielzone</em></h4>
-      ${ZONES.slice().reverse().map(Z => `<div class="zrow"><div style="color:${Z.col}">Z${Z.n} ${Z.name}</div><div class="bar"><s style="--c:${Z.col};width:${p.zoneSecs[Z.n] / total * 100}%"></s></div><span>${mmss(p.zoneSecs[Z.n])}</span></div>`).join('')}</div>
-    ${e.tracks.length > 1 ? `<div class="panel"><h4>Tracks <em>Max Combo ×${e.maxCombo}</em></h4>${e.tracks.map((t, i) => `<div class="tl"><span>${i + 1}. ${esc(t.name)} · ${GAME[t.game]?.name || ''}</span><b>⚡ ${t.energy}</b></div>`).join('')}</div>`
+      ${ZONES.slice().reverse().map(Z => `<div class="zrow"><div style="color:${Z.col}">Z${Z.n} ${Z.name}</div><div class="bar"><s style="--c:${Z.col};width:${p.zoneSecs[Z.n] / total * 100}%"></s></div><span>${mmss(p.zoneSecs[Z.n])}</span></div>`).join('')}</div>`}
+    ${e.players ? '' : e.tracks.length > 1 ? `<div class="panel"><h4>Tracks <em>Max Combo ×${e.maxCombo}</em></h4>${e.tracks.map((t, i) => `<div class="tl"><span>${i + 1}. ${esc(t.name)} · ${GAME[t.game]?.name || ''}</span><b>⚡ ${t.energy}</b></div>`).join('')}</div>`
       : res && run?.stats ? `<div class="panel"><h4>Details</h4>${run.stats.map(([k, v]) => `<div class="tl"><span>${k}</span><b>${v}</b></div>`).join('')}</div>` : ''}
-    ${p.estimated ? `<p class="note">Der Puls wurde aus deiner Bewegung geschätzt. Für echte Werte verbinde im Profil eine Apple Watch oder einen Bluetooth-Brustgurt.</p>` : ''}
+    ${p.estimated && !e.players ? `<p class="note">Der Puls wurde aus deiner Bewegung geschätzt. Für echte Werte verbinde im Profil eine Apple Watch oder einen Bluetooth-Brustgurt.</p>` : ''}
     <div class="row">${res ? `<button class="btn" id="resAgain">Nochmal</button><button class="btn alt" id="resDone">Fertig</button>` : `<button class="btn alt" id="resBack">Zurück</button>`}</div>`;
   if (res){
     setTimeout(() => { const b = $('#xpBar'); if (b) b.style.width = res.after.pct * 100 + '%'; }, 250);
     if (res.levelUp) setTimeout(() => Audio.bonus(), 700);
-    $('#resAgain').onclick = () => startRun(againDef);
+    $('#resAgain').onclick = () => startRun(againDef.again ? againDef.again() : againDef);
     $('#resDone').onclick = () => { Audio.ui(); toHome(); };
   } else $('#resBack').onclick = () => { Audio.ui(); openTab('history'); };
-  requestAnimationFrame(() => drawPulseChart($('#rChart'), p));
+  requestAnimationFrame(() => { if ($('#rChart')) drawPulseChart($('#rChart'), p);
+    document.querySelectorAll('.podium canvas').forEach(cv => { cv.width = 260; cv.height = 260; drawAvatar(artPose(cv.dataset.r === '1' ? 'cheer' : 'rest'), SKINS[+cv.dataset.s], 130, 168, 46, cv.getContext('2d')); }); });
+}
+function podiumHtml(e){
+  const rank = p => 1 + e.players.filter(q => q.pts > p.pts).length, l = [...e.players].sort((a, b) => b.pts - a.pts), order = l.length > 2 ? [l[1], l[0], ...l.slice(2)] : l;
+  return `<div class="podium">${order.map(p => { const r = rank(p); return `<div><canvas data-s="${p.s}" data-r="${r}"></canvas>${SKINS[p.s].name}<u style="background:${SKINS[p.s].col};height:${[0, 132, 108, 90, 78][r]}px">${['', '🥇', '🥈', '🥉', '4.'][r]}<br><span style="font-size:20px">${p.pts} P</span></u></div>`; }).join('')}</div>
+    ${e.rounds.length > 1 ? `<div class="panel"><h4>Runden</h4>${e.rounds.map((r, i) => `<div class="tl"><span>${i + 1}. ${esc(r.name)}</span><b>${r.sc.join(' · ')}</b></div>`).join('')}</div>` : ''}`;
 }
 function drawPulseChart(cv, p){
   const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
@@ -1773,6 +1986,15 @@ function drawPulseChart(cv, p){
 
 // --- Kalibrierung: Körper muss sichtbar sein und still stehen ---
 function updateCalib(dt){
+  if (run.n > 1){
+    const ok = lobbyN >= run.n; calib = ok ? calib + dt : Math.max(0, calib - dt * 2);
+    setTitle(ok ? 'Stillhalten…' : lobbyN ? `${lobbyN} von ${run.n} im Bild` : `Stellt euch zu ${['', '', 'zweit', 'dritt', 'viert'][run.n]} auf`, true);
+    Players.active.slice(0, lobbyN).forEach(p => { if (!p.seen) return; const b = p.body; ctx.strokeStyle = p.skin.col; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(b.hp.x, b.hp.y - b.T * .1, b.T * 1.1, b.T * 2.1, 0, 0, 7); ctx.stroke(); label(p.skin.name, b.hp.x, Math.max(120, b.nose.y - b.T * .8), 28, p.skin.col); });
+    ring(W / 2, H * 0.86, 30, calib / 1.5, C.yellow, 7);
+    if (calib < 1.5) return;
+    Players.active.forEach(p => p.calibrate());
+    Audio.calibrated(); phase = 'count'; countT = 3.99; lastCount = 4; setTitle(run.def.name); return;
+  }
   const need = run.needsLegs ? body?.core && body.legs : body?.core;
   const msg = !body ? 'Stell dich vor die Kamera'
     : !body.core ? 'Oberkörper & Hüfte ins Bild'
@@ -1788,6 +2010,7 @@ function updateCalib(dt){
       thigh: Math.max(body.T * 0.5, ((body.lk.y - body.lh.y) + (body.rk.y - body.rh.y)) / 2),
       ankleY: body.feet ? (body.la.y + body.ra.y) / 2 : Math.min(H, body.hp.y + body.T * 1.9)
     };
+    Players.all[0].calibrate();
     Audio.calibrated(); phase = 'count'; countT = 3.99; lastCount = 4; setTitle(run.def.name);
   }
 }
@@ -1833,13 +2056,22 @@ function updatePulseHud(z, inZone){
   $('#zflag').classList.toggle('on', inZone);
 }
 
+// kleines Kamerabild in den Arcade-Spielen: seht ihr euch, sieht euch auch das Spiel
+function drawMirror(){
+  const multi = Players.n > 1, w = multi ? clamp(W * .1, 62, 130) : clamp(W * .13, 72, 130), h = w * .7, x = 12, y = !multi ? H - h - 14 : W > H ? 12 : 100, vw = video.videoWidth || 4, vh = video.videoHeight || 3, k = Math.max(w / vw, h / vh);
+  ctx.save(); roundRect(x, y, w, h, 12); ctx.fillStyle = '#000'; ctx.fill(); ctx.clip(); ctx.translate(x + w, y); ctx.scale(-1, 1); ctx.drawImage(video, (w - vw * k) / 2, (h - vh * k) / 2, vw * k, vh * k); ctx.restore();
+  roundRect(x, y, w, h, 12); ctx.lineWidth = 3; ctx.strokeStyle = Players.active.every(p => p.seen) ? 'rgba(255,255,255,.85)' : C.red; ctx.stroke();
+}
+
 function frame(now){
   const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
-  if (phase === 'home' || phase === 'results'){ requestAnimationFrame(frame); return; }
+  if (phase === 'home' || phase === 'results'){ if (nav.on && camReady && landmarker && !$('#setup').classList.contains('on') && !$('#overlay').classList.contains('on')) navFrame(dt); requestAnimationFrame(frame); return; }
   detect();
   ctx.save();
   if (shake > 0){ ctx.translate(rand(-1, 1) * shake * 22, rand(-1, 1) * shake * 22); shake = Math.max(0, shake - dt * 1.6); }
-  drawCamera(phase === 'rest' ? 0.4 : 0.15);
+  Players.frame(dt);
+  const arcade = phase === 'play' && game.arcade;
+  if (!arcade) drawCamera(phase === 'rest' ? 0.4 : 0.15);
   if (phase !== 'calib') Pulse.feedMotion(clamp(motion / 1.8, 0, 1), dt);
 
   if (phase === 'calib'){ updateCalib(dt); }
@@ -1862,15 +2094,16 @@ function frame(now){
   else if (phase === 'play'){
     const t = run.tracks[run.idx];
     const z = Math.max(1, zoneOf(Pulse.bpm)), inZone = Pulse.bpm > 0 && z >= t.zone[0] && z <= t.zone[1];
-    S.mult = inZone ? 2 : 1;
+    S.mult = inZone && run.n === 1 ? 2 : 1;
     tLeft -= dt;
     run.session.tick(dt, Pulse.bpm, Pulse.source, t.zone);
     adaptBase(dt, false);
     game.update(dt);
-    drawJoints('rgba(255,255,255,.85)', game.limbs.map(l => LIMB[l].idx[0]));
+    if (!arcade) drawJoints('rgba(255,255,255,.85)', game.limbs.map(l => LIMB[l].idx[0]));
     game.draw();
+    if (arcade) drawMirror();
     for (const l of game.limbs) drawLimb(l);
-    if (Pulse.bpm) coach(dt, z, t);
+    if (Pulse.bpm && run.n === 1) coach(dt, z, t);
     if (performance.now() - lastSeen > 1500) label('Ich sehe dich nicht', W / 2, H * 0.55, 26, C.yellow);
     if (tLeft <= 5 && Math.ceil(tLeft) !== Math.ceil(tLeft + dt)) Audio.count();
     if (!run.said10 && tLeft <= 10 && t.dur >= 40){ run.said10 = true; say('Noch zehn Sekunden!', true); }
@@ -1879,7 +2112,7 @@ function frame(now){
     const tl = Math.max(0, Math.ceil(tLeft));
     if (tl !== hudTime){ hudTime = tl; $('#hTime').textContent = tl + 's'; }
     if (S.combo !== hudCombo){ hudCombo = S.combo; $('#hCombo').textContent = '×' + S.combo; }
-    updatePulseHud(Pulse.bpm ? z : 0, inZone);
+    updatePulseHud(Pulse.bpm ? z : 0, inZone); if (run.n > 1) updatePbar(tl);
     const bar = $('#trackbar').children;
     for (let i = 0; i < bar.length; i++) bar[i].firstChild.style.width = (i < run.idx ? 100 : i === run.idx ? (1 - tLeft / t.dur) * 100 : 0) + '%';
     run.stateT += dt;

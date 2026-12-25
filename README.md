@@ -1,10 +1,24 @@
 # FITTGAME
 
-Fitness als Spiel: Die Kamera erkennt deinen Körper, dein Puls steuert die Punkte. Du spielst Kurse aus mehreren
-Tracks mit Ziel-Pulszonen (ähnlich einem Studio-Kurs, nur als Game) oder einzelne Quick Games.
+Eine Bewegungs-Spielkonsole für iPhone, iPad und Fernseher: Die Kamera erkennt bis zu vier Personen, der Körper ist der
+Controller. 28 Spiele, Turniere, Handsteuerung im Menü und dazu Fitness-Kurse mit Live-Puls.
 Läuft als Web-App im Browser und als native iPhone-/iPad-App mit Apple-Watch-App.
 
 ## Was drin ist
+
+**Spielebibliothek (28 Spiele)**
+| Regal | Spiele | Spieler |
+|---|---|---|
+| Party & Familie | Obst Samurai, Maulwurf Alarm, Farbrausch, Ballon Alarm, Ballon Ballett · Air Hockey | 1–4 · 1–2 |
+| Sport | Torwart Titan, Korb Könige, Kegel Knaller, Elfer Held, Smash Tennis, Sprint Duell, Ski Slalom | 1–4 |
+| Arcade | Dschungel Run, Flatter Flug, Astro Abwehr, Eier Express · Smash Party | 1–4 · 1 |
+| Tanz & Köpfchen | Beat Blitz, Stopptanz, Echo Memory · Pose Match | 1–4 · 1 |
+| Fitness (Kamerabild) | Power Punch, Kick Attack, Wall Dodge, Star Jumps, Knee Sprint, Squat Power | 1 |
+
+- **Mehrspieler:** bis zu vier Personen nebeneinander, Plätze von links nach rechts, jede mit eigener Figur (Blitz, Rubi, Kiwi, Sunny).
+- **Party Mix:** Turnier aus 3, 5 oder 8 zufälligen Spielen mit Punkten nach Platzierung und Siegerpodest.
+- **Handsteuerung:** Hand heben, auf einem Knopf etwa eine Sekunde halten. Am Bildschirmrand halten scrollt.
+- **Fernseher:** Gerät quer unter den TV stellen, Bild per AirPlay oder HDMI-Adapter übertragen.
 
 **Puls als Spielmechanik**
 - Profil (Alter, Gewicht, Ruhepuls) → fünf Pulszonen, Max-Puls nach Tanaka (208 − 0,7 × Alter) oder eigener Wert.
@@ -26,11 +40,9 @@ Läuft als Web-App im Browser und als native iPhone-/iPad-App mit Apple-Watch-Ap
 | Quick Burn | ca. 7 min | 7 Tracks, einmal alles |
 | Combat Blast | ca. 12 min | Boxen & Kicken, zwei Puls-Gipfel |
 | Cardio Attack | ca. 12 min | Springen, Sprinten, Ausweichen |
+| Arcade Cardio | ca. 9 min | 8 Arcade-Spiele als Workout |
 | HIIT Storm | ca. 10 min | 8 × 40 s Vollgas, 20 s Pause |
 | Flow & Reset | ca. 5 min | Posen, Balance, langsame Squats |
-
-**Spiele** (als Tracks in Kursen und einzeln als Quick Game): Power Punch, Kick Attack, Smash Party, Wall Dodge,
-Star Jumps, Knee Sprint, Squat Power, Pose Match.
 
 **Fortschritt:** XP und Level, Tages-Serie, 7-Tage-Übersicht, Verlauf mit allen Einheiten. Alles bleibt auf dem Gerät.
 
@@ -71,6 +83,9 @@ Restzeit, Energie und Zielzone zurück; die Watch zeigt das an und tippt dir ans
 | `index.html` | Oberfläche, Tracking (MediaPipe Pose), Spiele, Kurs-Ablauf, Sounds |
 | `js/pulse.js` | Profil, Zonen, Pulsquellen, Aufzeichnung, Kalorien |
 | `js/courses.js` | Kurse und Tracks |
+| `js/players.js` | Zuordnung von bis zu 4 Personen, Sprünge, Schritte, Handzeiger |
+| `js/arcade.js` | Spielwelten, Figuren, Punkte |
+| `js/games-a.js`, `js/games-b.js` | die 20 Arcade-Spiele |
 | `js/progress.js` | XP, Level, Serie, Verlauf |
 | `ios/App/App/FittPulsePlugin.swift` | Brücke Watch / Health / Bluetooth → Spiel |
 | `ios/App/FittWatch/` | watchOS-App (SwiftUI, HealthKit-Workout) |
