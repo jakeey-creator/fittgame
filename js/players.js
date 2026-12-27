@@ -41,6 +41,12 @@ function toMeters(world, b){
   return out;
 }
 
+// Links/rechts-Paare des Modells (bei Verwechslung werden sie zurückgetauscht)
+const PAIR = [0, 4, 5, 6, 1, 2, 3, 8, 7, 10, 9]; for (let i = 11; i < 33; i++) PAIR[i] = i % 2 ? i + 1 : i - 1;
+const flip = L => PAIR.map(i => L[i]);
+// One-Euro-Filter: ruhig im Stand, bei schnellen Bewegungen fast ohne Verzögerung. min in Hz, beta je Tempo; unsichere Punkte werden stärker beruhigt.
+export const euro = (min, beta, speed, vis, dt) => { const f = (min + beta * Math.max(0, speed - .5)) * clamp(vis * 1.5, .35, 1); return 1 / (1 + 1 / (2 * Math.PI * f * dt)); };
+
 const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, v: Math.min(a.v, b.v) });
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
@@ -61,7 +67,7 @@ const avg = (P, ids) => { const a = ids.map(i => P[i]).filter(p => p.v > 0.3); c
 export class Player {
   constructor(slot){ this.slot = slot; this.skin = SKINS[slot]; this.reset(); }
   reset(){
-    this.body = null; this.prev = null; this.lastT = 0; this.base = null; this.motion = 0; this.hist = { l: [], r: [], lf: [], rf: [] };
+    this.body = null; this.prev = null; this.swaps = 0; this.lastT = 0; this.base = null; this.motion = 0; this.hist = { l: [], r: [], lf: [], rf: [] };
     this.v = { l: { x: 0, y: 0, s: 0 }, r: { x: 0, y: 0, s: 0 }, lf: { x: 0, y: 0, s: 0 }, rf: { x: 0, y: 0, s: 0 } };   // Tempo in Rumpflängen/s
     this.rise = 0; this.drop = 0; this.shift = 0; this.lean = 0;
     this.jumps = 0; this.air = false; this.ducked = false; this.flaps = 0; this.flapArm = false;
@@ -76,8 +82,13 @@ export class Player {
   feed(raw){
     const now = performance.now() / 1000, dt = clamp(now - this.lastT, 0.01, 0.25);
     const fresh = !this.prev || now - this.lastT > 0.8;
-    const pts = raw.map((p, i) => { if (fresh) return p; const q = this.prev[i], k = i >= 15 && i <= 22 ? 0.8 : 0.65;
-      return { x: lerp(q.x, p.x, k), y: lerp(q.y, p.y, k), v: p.v }; });
+    if (!fresh){   // Modell verwechselt kurz linke und rechte Seite: höchstens 4 Bilder lang korrigieren
+      const c = [11, 12, 23, 24], same = c.reduce((s, i) => s + dist(raw[i], this.prev[i]), 0), sw = c.reduce((s, i) => s + dist(raw[PAIR[i]], this.prev[i]), 0);
+      if (sw < same * .4 && this.swaps < 4){ const w = raw.w; raw = flip(raw); raw.w = w && flip(w); this.swaps++; } else this.swaps = 0;
+    }
+    const T0 = this.body?.T || 100;
+    const pts = raw.map((p, i) => { if (fresh) return { ...p, s: 0 }; const q = this.prev[i], hand = i >= 15 && i <= 22, s = lerp(q.s || 0, dist(p, q) / T0 / dt, .7), k = euro(hand ? 2 : 1.4, hand ? 3 : 2.5, s, p.v, dt);
+      return { x: lerp(q.x, p.x, k), y: lerp(q.y, p.y, k), v: p.v, s }; });
     const b = makeBody(pts);
     if (!fresh){
       const ids = [0, 15, 16, 23, 24, 25, 26, 27, 28];
@@ -88,7 +99,7 @@ export class Player {
     // echte 3D-Gelenke und ihre Geschwindigkeit (m/s); Tiefe ist unruhiger und wird stärker geglättet
     const w = toMeters(raw.w, b);
     for (const i of JO){ const o = this.w[i], q = w[i], v = this.wv[i]; if (fresh){ this.w[i] = q; v.x = v.y = v.z = 0; continue; }
-      const nx = lerp(o.x, q.x, .75), ny = lerp(o.y, q.y, .75), nz = lerp(o.z, q.z, .45), f = .6;
+      const sp = Math.hypot(q.x - o.x, q.y - o.y) / dt, k = euro(1.5, 7, sp, q.v, dt), nx = lerp(o.x, q.x, k), ny = lerp(o.y, q.y, k), nz = lerp(o.z, q.z, euro(1.2, 3, Math.abs(q.z - o.z) / dt, q.v, dt)), f = .6;
       v.x = lerp(v.x, (nx - o.x) / dt, f); v.y = lerp(v.y, (ny - o.y) / dt, f); v.z = lerp(v.z, (nz - o.z) / dt, f); o.x = nx; o.y = ny; o.z = nz; o.v = q.v; }
     // Geschwindigkeiten von Händen und Füßen relativ zum Körper
     for (const [k, ids] of [['l', [15, 17, 19]], ['r', [16, 18, 20]], ['lf', [27, 31]], ['rf', [28, 32]]]){

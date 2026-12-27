@@ -88,6 +88,7 @@ Restzeit, Energie und Zielzone zurück; die Watch zeigt das an und tippt dir ans
 | `js/players.js` | Zuordnung von bis zu 4 Personen, Sprünge, Schritte, Handzeiger |
 | `js/world.js` | 3D-Engine (three.js): Welten, Schatten-Avatar, Ich-Kamera, Zeitlupe, Partikel |
 | `js/g3d-sport.js`, `js/g3d-action.js` | die 21 3D-Spiele |
+| `js/tracker.js` | Body-Tracking: folgt jeder Person einzeln, sucht Verlorene wieder, wechselt bei langsamen Geräten auf das kleine Modell |
 | `js/photos.js` | Schnappschüsse, Album, Teilen |
 | `js/arcade.js` | 2D-Figuren und Punkte-Helfer |
 | `assets/thumbs/` | Vorschaubilder aus echten Spielszenen |

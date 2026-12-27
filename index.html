@@ -482,6 +482,7 @@ import { Progress } from './js/progress.js';
 import { COURSES, courseSecs, courseMins } from './js/courses.js';
 import { E } from './js/env.js';
 import { Players, SKINS, artPose } from './js/players.js';
+import { Tracker } from './js/tracker.js';
 import { Scene, drawFigure as drawAvatar, emoji as drawEmoji, say as say2d, hit as hit2d, miss as miss2d } from './js/arcade.js';
 import { G } from './js/world.js';
 import { SPORT } from './js/g3d-sport.js';
@@ -494,8 +495,9 @@ const MP_VER = '0.10.14';
 // In der iOS-App (Capacitor) liegt alles lokal im Bundle, im Browser kommt es vom CDN.
 const NATIVE = !!window.Capacitor?.isNativePlatform?.();
 const MP_URL = NATIVE ? new URL('vendor/mediapipe', location.href).href : `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}`;
-const MODEL_URL = NATIVE ? new URL('vendor/pose_landmarker_lite.task', location.href).href
-  : 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+// „full“ ist deutlich genauer; „lite“ springt nur ein, wenn das Gerät zu langsam ist
+const modelUrl = m => NATIVE ? new URL(`vendor/pose_landmarker_${m}.task`, location.href).href
+  : `https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_${m}/float16/1/pose_landmarker_${m}.task`;
 
 const $ = s => document.querySelector(s);
 const video = $('#video'), canvas = $('#stage'), ctx = canvas.getContext('2d');
@@ -652,7 +654,7 @@ const Music = {
 // ================================================================
 //  KAMERA + POSE-TRACKING
 // ================================================================
-let landmarker = null, camReady = false, lastVideoTime = -1, poseCount = 1, lobbyN = 0;
+let landmarker = null, makePose = null, camReady = false, lastVideoTime = -1, lobbyN = 0;
 let body = null;          // aktuelle Körperdaten in Bildschirm-Koordinaten (gespiegelt)
 let lastSeen = 0;
 let motion = 0;   // Bewegungsintensität in Körperlängen pro Sekunde (für die Puls-Schätzung)
@@ -661,7 +663,7 @@ async function startCamera(){
   if (camReady) return;
   if (!navigator.mediaDevices?.getUserMedia) throw new Error('nocam');
   const stream = await navigator.mediaDevices.getUserMedia({
-    audio: false, video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }
+    audio: false, video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } }
   });
   video.srcObject = stream;
   await video.play();
@@ -672,16 +674,17 @@ async function startCamera(){
 // Anzahl gleichzeitig erkannter Personen (1–4)
 function setPoses(n){
   if (Players.n !== n) Players.setCount(n);
-  if (landmarker && poseCount !== n){ poseCount = n; landmarker.setOptions?.({ numPoses: n }); }
+  Tracker.reset();
 }
 async function loadModel(){
   if (landmarker) return;
   const { FilesetResolver, PoseLandmarker } = await import(`${MP_URL}/vision_bundle.mjs`);
   const fs = await FilesetResolver.forVisionTasks(`${MP_URL}/wasm`);
-  const opts = d => ({ baseOptions: { modelAssetPath: MODEL_URL, delegate: d }, runningMode: 'VIDEO', numPoses: 1,
-    minPoseDetectionConfidence: 0.5, minPosePresenceConfidence: 0.5, minTrackingConfidence: 0.5 });
-  try { landmarker = await PoseLandmarker.createFromOptions(fs, opts('GPU')); }
-  catch { landmarker = await PoseLandmarker.createFromOptions(fs, opts('CPU')); }
+  makePose = async (m, multi) => {
+    const opts = d => ({ baseOptions: { modelAssetPath: modelUrl(m), delegate: d }, runningMode: multi ? 'VIDEO' : 'IMAGE', numPoses: multi ? 2 : 1, minPoseDetectionConfidence: 0.5, minPosePresenceConfidence: 0.5, minTrackingConfidence: 0.5 });
+    try { return await PoseLandmarker.createFromOptions(fs, opts('GPU')); } catch { return await PoseLandmarker.createFromOptions(fs, opts('CPU')); } };
+  landmarker = await makePose('full'); Tracker.setModel(landmarker);
+  Tracker.onSlow = async () => { try { Tracker.name = 'lite'; const a = await makePose('lite'), b = Tracker.group && await makePose('lite', true); landmarker.close?.(); Tracker.setModel(landmarker = a); if (b){ Tracker.group.close?.(); Tracker.setGroup(b); } } catch {} };
 }
 
 function coverRect(){
@@ -694,12 +697,11 @@ function coverRect(){
 function detect(){
   if (!landmarker || !camReady || video.currentTime === lastVideoTime) return;
   lastVideoTime = video.currentTime;
-  let res;
-  try { res = landmarker.detectForVideo(video, performance.now()); } catch { return; }
+  const lobby = phase === 'calib' && Players.n > 1, found = Tracker.step(video, performance.now(), Players.n, lobby);
+  if (!found) return;
   const r = coverRect();
-  const dets = (res?.landmarks || []).map(lms => lms.map(l => ({ x: W - (r.dx + l.x * r.w), y: r.dy + l.y * r.h, v: l.visibility ?? 1 })));
-  dets.forEach((d, i) => d.w = res.worldLandmarks?.[i]);
-  if (phase === 'calib' && Players.n > 1) lobbyN = Players.lobby(dets); else Players.track(dets);
+  const dets = found.map(p => { const d = p.map(l => ({ x: W - (r.dx + l.x * r.w), y: r.dy + l.y * r.h, v: l.v })); d.w = p.w; return d; });
+  if (lobby) lobbyN = Players.lobby(dets); else Players.track(dets);
   // Spieler 1 steuert auch die Fitness-Spiele, den Coach und die Puls-Schätzung
   const p = Players.all[0];
   body = performance.now() / 1000 - p.lastT < 0.25 ? p.body : null;
@@ -1866,6 +1868,10 @@ async function startRun(def){
   try { if (profile.coach) speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); } catch {}   // Sprachausgabe per Tipp freischalten
   if (!await prepareCamera()) return;
   hideNav(); Players.setCount(def.players || 1); setPoses(def.players || 1); lobbyN = 0; lastVideoTime = -1;
+  if (Players.n > 1 && !Tracker.group){   // zweites Modell nur für mehrere Spieler
+    overlay('<div><div class="spinner"></div><h2>Mehrspieler lädt…</h2></div>');
+    Tracker.setGroup(await makePose(Tracker.name, true).catch(() => null));
+  }
   overlay('');
   try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {}
   run = {
@@ -2197,7 +2203,7 @@ function frame(now){
   ctx.restore();
   requestAnimationFrame(frame);
 }
-if (new URLSearchParams(location.search).has('dev')) window.__dev = { G, E, Players, Photos, get phase(){ return phase; }, time(v){ tLeft = v; } };
+if (new URLSearchParams(location.search).has('dev')) window.__dev = { G, E, Players, Photos, Tracker, get phase(){ return phase; }, time(v){ tLeft = v; } };
 
 Pulse.onChange = () => { if ($('#me').classList.contains('on')) renderPulseSetup(); updatePulseCard(); };
 Pulse.init();

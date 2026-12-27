@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const www = join(root, 'www');
 const vendor = join(www, 'vendor');
-const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
-const modelCache = join(root, 'assets', 'pose_landmarker_lite.task');
+// „full“ ist das Hauptmodell, „lite“ der Ersatz für langsame Geräte
+const MODELS = ['pose_landmarker_full', 'pose_landmarker_lite'];
 
 await rm(www, { recursive: true, force: true });
 await mkdir(join(vendor, 'mediapipe'), { recursive: true });
@@ -18,15 +18,18 @@ const mp = join(root, 'node_modules', '@mediapipe', 'tasks-vision');
 await cp(join(mp, 'vision_bundle.mjs'), join(vendor, 'mediapipe', 'vision_bundle.mjs'));
 await cp(join(mp, 'wasm'), join(vendor, 'mediapipe', 'wasm'), { recursive: true });
 
-// Pose-Modell (einmal herunterladen, dann aus assets/ nehmen)
-try { await access(modelCache); } catch {
-  console.log('Lade Pose-Modell …');
-  const res = await fetch(MODEL_URL);
-  if (!res.ok) throw new Error(`Modell-Download fehlgeschlagen: ${res.status}`);
-  await mkdir(dirname(modelCache), { recursive: true });
-  await writeFile(modelCache, Buffer.from(await res.arrayBuffer()));
+// Pose-Modelle (einmal herunterladen, dann aus assets/ nehmen)
+for (const m of MODELS){
+  const cache = join(root, 'assets', `${m}.task`);
+  try { await access(cache); } catch {
+    console.log(`Lade Pose-Modell ${m} …`);
+    const res = await fetch(`https://storage.googleapis.com/mediapipe-models/pose_landmarker/${m}/float16/1/${m}.task`);
+    if (!res.ok) throw new Error(`Modell-Download fehlgeschlagen: ${res.status}`);
+    await mkdir(dirname(cache), { recursive: true });
+    await writeFile(cache, Buffer.from(await res.arrayBuffer()));
+  }
+  await cp(cache, join(vendor, `${m}.task`));
 }
-await cp(modelCache, join(vendor, 'pose_landmarker_lite.task'));
 
 // Schrift „Baloo 2“ lokal statt Google Fonts
 const fontDir = join(root, 'node_modules', '@fontsource', 'baloo-2', 'files');
