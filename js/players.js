@@ -28,6 +28,19 @@ export const POSE_ART = {
 export function artPose(name){ const n = {}; for (const i of JO) n[i] = { x: 0, y: 0 }; const o = POSE_ART[name] || {};
   for (const i of JO){ const v = o[i] || REST[i]; n[i] = { x: v[0], y: v[1] }; } return n; }
 
+// ---------- 3D-Haltung in Metern, relativ zur Hüftmitte (x rechts, y oben, z negativ = nach vorne in die Welt) ----------
+const TORSO = 0.5;
+export function pose3(name){ const n = artPose(name), o = {}; for (const i of JO) o[i] = { x: n[i].x * TORSO, y: -n[i].y * TORSO, z: 0 }; return o; }
+function toMeters(world, b){
+  const out = {};
+  if (world){
+    const m = (a, c) => ({ x: (world[a].x + world[c].x) / 2, y: (world[a].y + world[c].y) / 2, z: (world[a].z + world[c].z) / 2 }), h = m(23, 24), s = m(11, 12);
+    const k = TORSO / clamp(Math.hypot(s.x - h.x, s.y - h.y, s.z - h.z), .15, .9);
+    for (const i of JO) out[i] = { x: -(world[i].x - h.x) * k, y: -(world[i].y - h.y) * k, z: (world[i].z - h.z) * k * .85, v: b.P[i].v };
+  } else for (const i of JO) out[i] = { x: (b.P[i].x - b.hp.x) / b.T * TORSO, y: -(b.P[i].y - b.hp.y) / b.T * TORSO, z: 0, v: b.P[i].v };
+  return out;
+}
+
 const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, v: Math.min(a.v, b.v) });
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
@@ -53,6 +66,7 @@ export class Player {
     this.rise = 0; this.drop = 0; this.shift = 0; this.lean = 0;
     this.jumps = 0; this.air = false; this.ducked = false; this.flaps = 0; this.flapArm = false;
     this.steps = 0; this.kneeUp = [false, false]; this.stepT = [];
+    this.w = pose3('rest'); this.wv = {}; for (const i of JO) this.wv[i] = { x: 0, y: 0, z: 0 }; this.g = null; this.legs = false;
     this.dn = artPose('rest'); this.ptr = { l: this.mkPtr(), r: this.mkPtr() };
     this.score = 0; this.combo = 0; this.party = 0;
   }
@@ -70,7 +84,12 @@ export class Player {
       const sp = ids.reduce((a, i) => a + dist(pts[i], this.prev[i]), 0) / ids.length / b.T / dt;
       this.motion += (Math.min(sp, 6) - this.motion) * 0.12;
     }
-    this.prev = pts; this.body = b; this.lastT = now;
+    this.prev = pts; this.body = b; this.lastT = now; this.legs = b.legs;
+    // echte 3D-Gelenke und ihre Geschwindigkeit (m/s); Tiefe ist unruhiger und wird stärker geglättet
+    const w = toMeters(raw.w, b);
+    for (const i of JO){ const o = this.w[i], q = w[i], v = this.wv[i]; if (fresh){ this.w[i] = q; v.x = v.y = v.z = 0; continue; }
+      const nx = lerp(o.x, q.x, .75), ny = lerp(o.y, q.y, .75), nz = lerp(o.z, q.z, .45), f = .6;
+      v.x = lerp(v.x, (nx - o.x) / dt, f); v.y = lerp(v.y, (ny - o.y) / dt, f); v.z = lerp(v.z, (nz - o.z) / dt, f); o.x = nx; o.y = ny; o.z = nz; o.v = q.v; }
     // Geschwindigkeiten von Händen und Füßen relativ zum Körper
     for (const [k, ids] of [['l', [15, 17, 19]], ['r', [16, 18, 20]], ['lf', [27, 31]], ['rf', [28, 32]]]){
       const p = avg(pts, ids), h = this.hist[k]; if (fresh) h.length = 0;

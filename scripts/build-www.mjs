@@ -45,4 +45,5 @@ html = html.replace(/<link rel="preconnect"[^>]*>\n/g, '')
 if (html.includes('fonts.googleapis.com')) throw new Error('Google-Fonts-Link nicht ersetzt');
 await writeFile(join(www, 'index.html'), html);
 await cp(join(root, 'js'), join(www, 'js'), { recursive: true });
+await cp(join(root, 'assets', 'thumbs'), join(www, 'assets', 'thumbs'), { recursive: true });
 console.log('www/ gebaut.');

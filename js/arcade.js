@@ -19,10 +19,11 @@ export function add(p, pts){                                    // stille Punkte
   else { p.score = Math.max(0, p.score + pts); E.S.score = Math.max(...ps().map(q => q.score)); }
 }
 export function hit(p, x, y, pts = 1, word){
+  if (E.game?.build) word = null;
   if (solo()){ E.good(x, y, pts); p.score += pts * E.S.mult; }
   else { add(p, pts); p.combo++; E.S.hits++; E.Audio.hit(Math.min(p.combo, 12)); }
   if (word) say(x, y, word, solo() ? null : p.skin.col);
-  E.burst(x, y, p.skin.col, 10, 320);
+  if (!E.game?.build) E.burst(x, y, p.skin.col, 10, 320);
 }
 export function miss(p, x, y, word, minus = 0){
   if (solo()){ E.bad(); E.S.score = Math.max(0, E.S.score - minus); p.score = Math.max(0, p.score - minus); }

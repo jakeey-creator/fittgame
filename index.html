@@ -28,6 +28,7 @@
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
   svg.i{width:1em;height:1em;vertical-align:-.14em;flex:none}
   #video{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
   #stage{position:fixed;inset:0;width:100%;height:100%;display:block}
   .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;
     padding:calc(14px + var(--safe-t)) 16px calc(18px + var(--safe-b));overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -46,7 +47,7 @@
   #tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-b));display:none;gap:4px;padding:6px;border-radius:99px;z-index:6;
     background:rgba(28,28,34,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 40px rgba(0,0,0,.5),inset 0 0 0 1px var(--line)}
   #tabs.on{display:flex}
-  #tabs button{display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:99px;font-weight:800;font-size:15px;color:var(--muted);transition:.2s}
+  #tabs button{display:flex;align-items:center;gap:5px;padding:9px clamp(9px,2.8vw,16px);border-radius:99px;font-weight:800;font-size:15px;color:var(--muted);transition:.2s}
   #tabs button.on{background:var(--yellow);color:var(--ink)}
   #tabs svg{width:20px;height:20px}
 
@@ -302,6 +303,7 @@
   #pbar small{font-size:13px} #pbar .lead{transform:scale(1.08)}
   #pbar .lead::before{content:"👑";font-size:18px}
   #ptime{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + var(--safe-t));font-weight:800;font-size:22px;background:rgba(20,10,50,.6);border-radius:99px;padding:0 14px;display:none;pointer-events:none}
+  @media (max-width:480px){.arc #hScore{font-size:32px} .arc .energy .bolt{width:30px;height:30px} .arc #hCombo{margin-left:38px} .arc .pill b{font-size:24px} .arc #hTime{min-width:44px;font-size:21px}}
   .arc #title{top:calc(92px + var(--safe-t));font-size:clamp(26px,7vw,40px)}
   .multi #hud{display:none!important} .multi #title{top:calc(94px + var(--safe-t))}
   .arc #brand{display:none!important}
@@ -311,11 +313,23 @@
   .podium u{display:block;text-decoration:none;border-radius:18px 18px 0 0;font-size:32px;padding-top:8px;color:#fff}
   .stand{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
   .stand span{padding:4px 14px;border-radius:99px;font-weight:800;font-size:20px}
+  #howto{position:fixed;left:50%;bottom:calc(9% + var(--safe-b));transform:translateX(-50%);width:min(92vw,680px);text-align:center;font-weight:800;font-size:clamp(18px,4.6vw,26px);line-height:1.25;color:#fff;background:rgba(24,12,60,.78);border-radius:24px;padding:14px 22px;display:none;pointer-events:none}
+  #snap{position:fixed;right:14px;bottom:calc(66px + var(--safe-b));width:clamp(84px,17vw,150px);z-index:6;pointer-events:none;opacity:0;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  #snap.go{animation:snap 1.7s cubic-bezier(.2,.9,.2,1) forwards}
+  @keyframes snap{0%{opacity:0;transform:translateX(60%) scale(.7) rotate(14deg)}18%{opacity:1;transform:scale(1.06) rotate(-3deg)}28%,82%{opacity:1;transform:rotate(3deg)}100%{opacity:0;transform:translateX(70%) rotate(12deg)}}
+  #shutter{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5} #shutter.go{animation:shut .35s ease-out}
+  @keyframes shut{0%{opacity:.75}100%{opacity:0}}
+  .phs{display:flex;gap:12px;overflow-x:auto;margin:10px -16px 0;padding:6px 16px 12px;scrollbar-width:none;justify-content:safe center}
+  .phs button{flex:none;width:clamp(150px,40vw,210px);transition:transform .15s} .phs button:nth-child(odd){transform:rotate(-2deg)} .phs button:nth-child(even){transform:rotate(1.6deg)}
+  .phs img,.album img{width:100%;display:block;border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+  .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  #viewer{background:rgba(10,5,30,.92);z-index:12;justify-content:center;gap:14px} #viewer img{max-width:92vw;max-height:74vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
   @media (orientation:landscape) and (max-height:520px){#title{top:78px;font-size:30px} .cnt{font-size:80px!important} .spot{height:190px}}
 </style>
 </head>
 <body>
 <video id="video" playsinline muted autoplay></video>
+<canvas id="gl"></canvas>
 <canvas id="stage"></canvas>
 
 <svg width="0" height="0" style="position:absolute">
@@ -339,6 +353,7 @@
     <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 3.5 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-1.9.8-3.3 1.8-4.5.3 1.6 1 2.5 2 3C10 8.5 10.5 5 12 2z" fill="currentColor"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7.500V12l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 3.5 20.5 11v8.500a1 1 0 0 1-1 1H14.500v-6h-5v6H4.500a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M8.5 4.5 7.3 6.5H4.5A2.5 2.5 0 0 0 2 9v8.5A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5V9a2.5 2.5 0 0 0-2.5-2.5h-2.8l-1.2-2z" fill="currentColor"/><circle cx="12" cy="13" r="3.8" fill="#2a1670"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/></symbol>
     <symbol id="i-run" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="15.5" cy="4" r="2.1" fill="currentColor"/><path d="M8 9.500l4-2 3 3 3.5 1M12 7.500l-1.5 6 3.5 3v5M10.5 13.5 8 16.500H4.5"/></g></symbol>
@@ -363,6 +378,8 @@
 <div id="title"></div>
 <div id="badge"></div>
 <div id="callout"></div>
+<div id="howto"></div>
+<div id="shutter"></div><img id="snap" alt="">
 <div id="brand"><svg class="bolt"><use href="#i-bolt"/></svg>FITTGAME</div>
 
 <section id="home" class="screen tab on"><div class="wrap">
@@ -399,6 +416,12 @@
   <div id="histList"></div>
 </div></section>
 
+<section id="album" class="screen tab"><div class="wrap">
+  <h2 class="sec" style="margin-top:6px">Beste Momente <small>nur auf diesem Gerät</small></h2>
+  <div id="albumList"></div>
+</div></section>
+<section id="viewer" class="screen"><img id="vImg" alt=""><div class="row"><button class="btn" id="vShare">Teilen / Sichern</button><button class="btn alt" id="vDel">Löschen</button><button class="btn alt" id="vX">Zurück</button></div></section>
+
 <section id="me" class="screen tab"><div class="wrap">
   <h2 class="sec" style="margin-top:6px">Profil</h2>
   <div class="form" id="meForm"></div>
@@ -411,13 +434,15 @@
   <h2 class="sec">Einstellungen</h2>
   <div class="rowc"><div><b>Coach-Stimme</b><small>Sagt Tracks, Pulszonen und Motivation an</small></div><button class="sw" id="swCoach"></button></div>
   <div class="rowc"><div><b>Ton &amp; Musik</b><small>Soundeffekte und Beat</small></div><button class="sw" id="swSound"></button></div>
-  <div class="rowc"><div><b>Fortschritt zurücksetzen</b><small>Löscht Level, Serie und Verlauf auf diesem Gerät</small></div><button class="btn alt small" id="resetAll">Löschen</button></div>
+  <div class="rowc"><div><b>Fotos der besten Momente</b><small>Die Kamera knipst automatisch im Spiel. Bilder bleiben auf diesem Gerät</small></div><button class="sw" id="swPhoto"></button></div>
+  <div class="rowc"><div><b>Fortschritt zurücksetzen</b><small>Löscht Level, Serie, Verlauf und Fotos auf diesem Gerät</small></div><button class="btn alt small" id="resetAll">Löschen</button></div>
   <p class="note">FITTGAME ist ein Fitnessspiel und kein Medizinprodukt. Pulswerte und Kalorien sind Richtwerte. Hör auf deinen Körper, mach Pausen,
     und sprich bei Herz-Kreislauf-Problemen vorher mit einem Arzt. Kamerabild und Daten bleiben auf deinem Gerät.</p>
 </div></section>
 
 <nav id="tabs" class="on">
   <button data-tab="home" class="on"><svg><use href="#i-home"/></svg>Start</button>
+  <button data-tab="album"><svg viewBox="0 0 24 24"><use href="#i-cam"/></svg>Fotos</button>
   <button data-tab="history"><svg><use href="#i-chart"/></svg>Verlauf</button>
   <button data-tab="me"><svg><use href="#i-user"/></svg>Profil</button>
 </nav>
@@ -457,9 +482,11 @@ import { Progress } from './js/progress.js';
 import { COURSES, courseSecs, courseMins } from './js/courses.js';
 import { E } from './js/env.js';
 import { Players, SKINS, artPose } from './js/players.js';
-import { Scene, drawFigure as drawAvatar, emoji as drawEmoji } from './js/arcade.js';
-import { GAMES_A } from './js/games-a.js';
-import { GAMES_B } from './js/games-b.js';
+import { Scene, drawFigure as drawAvatar, emoji as drawEmoji, say as say2d, hit as hit2d, miss as miss2d } from './js/arcade.js';
+import { G } from './js/world.js';
+import { SPORT } from './js/g3d-sport.js';
+import { ACTION } from './js/g3d-action.js';
+import { Photos } from './js/photos.js';
 // ================================================================
 //  FITTGAME: Body-Tracking-Fitnessspiele (MediaPipe Pose + WebAudio)
 // ================================================================
@@ -477,7 +504,7 @@ function resize(){
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   W = innerWidth; H = innerHeight;
   canvas.width = W * DPR; canvas.height = H * DPR;
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); G.size();
 }
 addEventListener('resize', resize); resize();
 
@@ -555,6 +582,13 @@ const Audio = {
   pass(){ this.tone(880, 0.1, { type: 'sine', vol: 0.25 }); this.tone(1320, 0.18, { type: 'sine', vol: 0.25, t: 0.07 }); },
   rep(n){ const scale = [0, 2, 4, 7, 9, 12, 14, 16]; const f = 440 * Math.pow(2, scale[n % scale.length] / 12);
     this.tone(f, 0.18, { type: 'triangle', vol: 0.3 }); this.tone(f * 2, 0.08, { type: 'square', vol: 0.06 }); },
+  cheer(k = 1){ for (let i = 0; i < 3; i++) this.noiseHit(1.1 + i * .3, { vol: .13 * k, freq: 700 + i * 500, q: .8, t: i * .05, sweep: 1.5 }); if (k > .7) [0, .12, .26].forEach(t => this.tone(1500 + Math.random() * 500, .25, { type: 'sine', vol: .05, slide: 1.5, t })); },
+  crack(){ this.noiseHit(.05, { vol: .9, freq: 2600, q: .5 }); this.tone(820, .07, { type: 'square', vol: .3, slide: .4 }); this.tone(190, .15, { vol: .5, slide: .5 }); },
+  twang(){ this.tone(330, .22, { type: 'sawtooth', vol: .2, slide: .45 }); this.noiseHit(.18, { vol: .3, freq: 1500, q: 1.5, sweep: 3 }); },
+  laser(q = 0){ this.tone(q ? 1500 : 1250, .07, { type: 'sawtooth', vol: .055, slide: .3 }); },
+  coin(n = 0){ const f = 880 * Math.pow(1.05, Math.min(n, 12)); this.tone(f, .07, { type: 'square', vol: .09 }); this.tone(f * 1.5, .16, { type: 'square', vol: .09, t: .06 }); },
+  splash(){ this.noiseHit(.6, { vol: .5, freq: 1300, q: .5, sweep: .3 }); },
+  shutter(){ this.noiseHit(.03, { vol: .5, freq: 4200, q: 1 }); this.noiseHit(.04, { vol: .4, freq: 2600, q: 1, t: .07 }); },
   swipe(){ this.noiseHit(0.22, { vol: 0.4, freq: 900, q: 1.4, sweep: 5 }); this.tone(420, 0.14, { type: 'triangle', vol: 0.2, slide: 2.2 }); },
   boom(){ this.crash(); this.noiseHit(0.8, { vol: 0.5, freq: 200, q: 0.5, type: 'lowpass', sweep: 0.3, t: 0.05 }); this.tone(60, 0.6, { type: 'sine', vol: 0.7, slide: 0.5 }); },
   step(side){ this.tone(side ? 300 : 260, 0.06, { type: 'sine', vol: 0.3, slide: 0.6 }); this.noiseHit(0.04, { vol: 0.15, freq: 5000 }); },
@@ -664,6 +698,7 @@ function detect(){
   try { res = landmarker.detectForVideo(video, performance.now()); } catch { return; }
   const r = coverRect();
   const dets = (res?.landmarks || []).map(lms => lms.map(l => ({ x: W - (r.dx + l.x * r.w), y: r.dy + l.y * r.h, v: l.visibility ?? 1 })));
+  dets.forEach((d, i) => d.w = res.worldLandmarks?.[i]);
   if (phase === 'calib' && Players.n > 1) lobbyN = Players.lobby(dets); else Players.track(dets);
   // Spieler 1 steuert auch die Fitness-Spiele, den Coach und die Puls-Schätzung
   const p = Players.all[0];
@@ -1530,26 +1565,27 @@ GAMES.push({
 // ================================================================
 //  ABLAUF: Start → Kurs wählen → Kalibrieren → Tracks (mit Pausen) → Auswertung
 // ================================================================
-for (const g of [...GAMES_A, ...GAMES_B]) GAMES.push({ needs: 'core', limbs: [], icon: 'star', ...g, arcade: true });
+for (const g of [...SPORT, ...ACTION]) GAMES.push(Object.assign(g, { needs: g.needs || 'core', limbs: [], icon: 'star', arcade: true }));
 const GAME = Object.fromEntries(GAMES.map(g => [g.id, g]));
 Object.defineProperties(E, Object.getOwnPropertyDescriptors({
   get ctx(){ return ctx; }, get W(){ return W; }, get H(){ return H; }, get S(){ return S; }, get game(){ return game; },
   FONT, Audio, Music, good, bad, burst, words, rings, setTitle, iconHand,
+  say: say2d, hit: hit2d, miss: miss2d, haptic(t){ Pulse.haptic(t); }, shout(t){ say(t, true); },
+  get left(){ return run ? tLeft : 99; }, moment(p, label, w){ Photos.mark(p, label, w); },
   shake(v){ shake = v; }, flash(c){ flash = 1; flashColor = c; },
   beatTime(){ return Music.on && Audio.ctx?.state === 'running' ? Audio.ctx.currentTime - Music.t0 : null; }
 }));
 // Regale der Spielebibliothek
 const SHELVES = [
-  ['Party & Familie', 'zusammen am besten', ['slice', 'mole', 'paint', 'hockey', 'balloons', 'keepy']],
-  ['Sport', 'Tore, Körbe, Kegel', ['keeper', 'hoops', 'bowling', 'penalty', 'tennis', 'race', 'ski']],
-  ['Arcade', 'Highscore jagen', ['jungle', 'flap', 'astro', 'catch', 'smash']],
-  ['Tanz & Köpfchen', 'Takt und Gedächtnis', ['beat', 'freeze', 'echo', 'pose']],
-  ['Fitness', 'mit echtem Kamerabild', ['punch', 'kick', 'wall', 'jacks', 'sprint', 'squat']]
+  ['Sport', 'werfen, schlagen, kicken', ['bowling', 'boxing', 'tennis', 'hoops', 'homerun', 'archery', 'keeper', 'penalty', 'ski']],
+  ['Party', 'zusammen am besten', ['slice', 'wall3', 'snow', 'blocks', 'mole', 'leak', 'freeze']],
+  ['Abenteuer', 'mitten in der Welt', ['mine', 'raft', 'fly', 'astro', 'beat']],
+  ['Fitness', 'mit echtem Kamerabild', ['punch', 'kick', 'smash', 'wall', 'jacks', 'sprint', 'squat', 'pose']]
 ];
 const FIT_ART = { punch: ['punch', ['🥊', '💥']], kick: ['kick', ['🦶', '💥']], smash: ['slash', ['👾', '⚽', '💣']], wall: ['squat', ['🧱', '⚠️']], jacks: ['jack', ['⭐', '⭐']],
   sprint: ['run', ['👟', '💨']], squat: ['squat', ['🏋️', '⚡']], pose: ['cheer', ['🧘', '✨']] };
 const SHORT = new URLSearchParams(location.search).has('short') ? 0.15 : 1;   // Testmodus (?short): stark verkürzte Tracks
-const TABS = ['home', 'history', 'me'];
+const TABS = ['home', 'album', 'history', 'me'];
 const icon = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24"><use href="#i-${n}"/></svg>`;
 const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1573,6 +1609,7 @@ function playUI(on){
 // ---------- Vorschaubilder ----------
 const thumbs = {};
 function thumb(g, wide = false){
+  if (g.arcade) return `assets/thumbs/${g.id}.jpg`;
   const key = g.id + wide, i = GAMES.indexOf(g); if (thumbs[key]) return thumbs[key];
   const cv = document.createElement('canvas'), w = wide ? 1000 : 480, h = 320, z = wide ? 1.6 : 1, c = cv.getContext('2d'); cv.width = w * z; cv.height = h * z; c.scale(z, z);
   const mx = wide ? w * .7 : w / 2;                       // breites Bild: Figur rechts, Platz für den Titel links
@@ -1641,7 +1678,7 @@ $('#handBtn').onclick = () => { Audio.init(); Audio.ui(); setNav(!nav.on); };
 $('#pulseCard').onclick = () => { Audio.init(); Audio.ui(); openTab('me'); $('#pulseSetup').scrollIntoView({ block: 'center' }); };
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ Audio.init(); Audio.ui(); openTab(b.dataset.tab); } });
 function openTab(id){
-  if (id === 'home') renderHome(); if (id === 'history') renderHistory(); if (id === 'me') renderMe();
+  if (id === 'home') renderHome(); if (id === 'album') renderAlbum(); if (id === 'history') renderHistory(); if (id === 'me') renderMe();
   show(id);
 }
 const quickDef = (g, n = 1) => ({ id: (n > 1 ? 'mp-' : 'g-') + g.id, name: g.name, quick: true, players: n, rest: 0, icon: g.icon, emoji: g.emoji, grad: [g.col, g.col],
@@ -1656,6 +1693,7 @@ function openGame(g){
   $('#sheet').innerHTML = `<button class="x" id="sheetX">✕</button><div class="ghero" style="background-image:url(${thumb(g, innerWidth > 620)})"></div>
     <div class="gbody"><h2>${g.name}</h2><p>${g.desc}</p>
       <div class="how">${icon(g.arcade ? 'swipe' : g.icon)}<div>${g.how || 'Deine Bewegungen werden direkt im Kamerabild erkannt. Handy hochkant, ganzer Körper im Bild.'}</div></div>
+      ${g.arcade ? '<p class="note">Du siehst die Welt mit deinen Augen, dein leuchtender Schatten macht jede Bewegung mit. Die besten Momente werden fotografiert.</p>' : ''}
       ${max > 1 ? plHtml(max) : ''}
       <div class="meta" style="margin-top:16px"><span>${icon('clock', 'i')}${mmss(g.dur)} min</span>${best ? `<span>${icon('zap', 'i')}Rekord ${best}</span>` : ''}</div>
       ${max > 1 ? '<p class="note">Zu mehreren: Gerät quer stellen und nebeneinander aufstellen, sodass alle ganz im Bild sind. Wer links steht, ist Spieler 1.</p>' : ''}</div>
@@ -1730,6 +1768,21 @@ function openCourse(c){
   show('sheet'); $('#sheet').scrollTop = 0;
 }
 
+// ---------- Fotos ----------
+let viewed = null, viewBack = 'album';
+Object.assign(Photos, { on: store.get('photos', true), env: {
+  ready: () => camReady && video.videoWidth, n: () => Players.n, rect: coverRect, game: () => game?.name,
+  drawVideo(x){ const r = coverRect(); x.save(); x.translate(W, 0); x.scale(-1, 1); x.drawImage(video, r.dx, r.dy, r.w, r.h); x.restore(); },
+  shot: (w, h) => G.on && phase === 'play' ? G.shot(w, h) : null,
+  onSnap(p){ Audio.shutter(); const i = $('#snap'), f = $('#shutter'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); if (phase !== 'play') return; i.src = p.url; i.classList.remove('go'); void i.offsetWidth; i.classList.add('go'); }
+} });
+const phHtml = l => l.map((p, i) => `<button data-i="${i}"><img src="${p.url || Photos.url(p)}" alt="${esc(p.label)}"></button>`).join('');
+async function renderAlbum(){ const l = await Photos.list(); $('#albumList').innerHTML = l.length ? `<div class="album">${phHtml(l)}</div>` : '<div class="empty">Noch keine Fotos.<br>Spiel ein 3D-Spiel, die besten Momente landen automatisch hier.</div>'; $('#albumList').onclick = e => { const b = e.target.closest('button'); if (b) view(l[+b.dataset.i], 'album'); }; }
+function view(p, back){ if (!p.blob) return; Audio.ui(); viewed = p; viewBack = back; $('#vImg').src = p.url || Photos.url(p); $('#viewer').classList.add('on'); }
+$('#vX').onclick = () => { Audio.ui(); $('#viewer').classList.remove('on'); };
+$('#vShare').onclick = () => Photos.share(viewed);
+$('#vDel').onclick = async () => { await Photos.remove(viewed.id); Photos.run = Photos.run.filter(p => p.id !== viewed.id); $('#viewer').classList.remove('on'); if (viewBack === 'album') renderAlbum(); else { const el = $('#resPh'); if (el) el.innerHTML = phHtml(Photos.run); } };
+
 // ---------- Verlauf ----------
 function renderHistory(){
   const h = Progress.history;
@@ -1779,11 +1832,12 @@ function renderPulseSetup(){
 function renderMe(){
   $('#meForm').innerHTML = formHtml(['name', 'age', 'weight', 'rest', 'maxHr']); bindForm($('#meForm'));
   renderZones(); renderPulseSetup();
-  $('#swCoach').classList.toggle('on', profile.coach); $('#swSound').classList.toggle('on', !Audio.muted);
+  $('#swCoach').classList.toggle('on', profile.coach); $('#swSound').classList.toggle('on', !Audio.muted); $('#swPhoto').classList.toggle('on', Photos.on);
 }
+$('#swPhoto').onclick = () => { Audio.ui(); Photos.on = !Photos.on; store.set('photos', Photos.on); $('#swPhoto').classList.toggle('on', Photos.on); };
 $('#swCoach').onclick = () => { saveProfile({ coach: !profile.coach }); $('#swCoach').classList.toggle('on', profile.coach); if (profile.coach){ Audio.init(); say('Coach ist an.', true); } };
 $('#swSound').onclick = () => { Audio.init(); Audio.setMuted(!Audio.muted); $('#swSound').classList.toggle('on', !Audio.muted); $('#mute').textContent = Audio.muted ? '🔇' : '🔊'; };
-$('#resetAll').onclick = () => { if (confirm('Level, Serie und Verlauf wirklich löschen?')){ Progress.reset(); renderMe(); } };
+$('#resetAll').onclick = () => { if (confirm('Level, Serie, Verlauf und Fotos wirklich löschen?')){ Progress.reset(); Photos.clear(); renderMe(); } };
 $('#setupGo').onclick = () => { Audio.init(); Audio.ui(); saveProfile({ setup: true }); openTab('home'); };
 
 // ---------- Lauf starten ----------
@@ -1824,10 +1878,17 @@ async function startRun(def){
   };
   Object.assign(S, { score: 0, combo: 0, maxCombo: 0, hits: 0, misses: 0, mult: 1 });
   game = GAME[run.tracks[0].game];
-  base = null; calib = 0; phase = 'calib'; hideNav();
+  base = null; calib = 0; phase = 'calib'; hideNav(); Photos.reset(); G.leave();
   show(null); inGameButtons(true);
   Pulse.start(def.name);
 }
+
+// 3D-Welt des Spiels betreten; beim Countdown steht man schon drin und kann sich bewegen
+function enterWorld(){
+  G.leave(); $('#howto').style.display = 'none'; if (!game.arcade) return;
+  G.init($('#gl')); E.S.combo = 0; Players.active.forEach(p => { p.score = 0; p.combo = 0; }); document.body.classList.add('arc'); G.enter(game);
+}
+function howto(on){ const h = $('#howto'); h.style.display = on ? 'block' : 'none'; if (on) h.textContent = game.how; }
 
 function renderTrackbar(){
   const tb = $('#trackbar');
@@ -1839,13 +1900,14 @@ function setZoneTarget(z){ $('#hZbar').querySelectorAll('u').forEach((u, i) => u
 function beginTrack(i){
   run.idx = i; const t = run.tracks[i];
   game = GAME[t.game]; game.runDur = t.dur;
+  howto(false); run.fin = false; if (game.arcade ? G.game !== game : G.on) enterWorld();
   phase = 'play'; tLeft = t.dur; if (run.n > 1) S.score = 0; run.trackStart = S.score;
   Players.active.forEach(p => { p.score = 0; p.combo = 0; });
   document.body.classList.toggle('arc', !!game.arcade); document.body.classList.toggle('multi', run.n > 1); run.said10 = false; S.combo = 0;
   Object.assign(run.coach, { below: 0, above: 0, max: 0, inZone: false });
   particles.length = 0; words.length = 0; rings.length = 0;
   show(null); playUI(true); if (i === 0) renderTrackbar(); setZoneTarget(t.zone); renderPbar(true);
-  game.init();
+  if (game.arcade) setTitle(''); else game.init();
   run.session.mark(t.name);
   Music.intensity = 0; Music.restart(game.bpm);
   Audio.go(); callout('LOS!'); Pulse.haptic('heavy');
@@ -1869,14 +1931,17 @@ function scoreRound(){
 }
 function endTrack(){
   if (run.n > 1) scoreRound();
-  run.energy.push(S.score - run.trackStart);
+  run.energy.push(Math.max(0, S.score - run.trackStart));
   run.stats = game.stats();
-  if (run.idx + 1 < run.tracks.length) beginRest(); else endRun(false);
+  if (run.idx + 1 < run.tracks.length) beginRest(); else if (game.arcade && Photos.on) beginPose(); else endRun(false);
 }
+
+// Siegerpose: alle vor die Kamera, 3-2-1, Foto
+function beginPose(){ phase = 'pose'; restT = 3.6; lastCount = 9; Music.intensity = 0; S.mult = 1; words.length = rings.length = particles.length = 0; $('#snap').classList.remove('go'); playUI(false); renderPbar(false); G.leave(); setTitle(run.n > 1 ? 'Gruppenfoto!' : 'Siegerpose!'); Audio.cheer(1); say(run.n > 1 ? 'Alle zusammen, Siegerpose!' : 'Siegerpose!', true); }
 
 function beginRest(){
   const n = run.tracks[run.idx + 1], g = GAME[n.game];
-  phase = 'rest'; restT = run.rest; S.mult = 1; lastCount = -1; renderPbar(false);
+  G.leave(); phase = 'rest'; restT = run.rest; S.mult = 1; lastCount = -1; renderPbar(false);
   $('#restStand').innerHTML = run.n > 1 ? [...Players.active].sort((a, b) => b.party - a.party).map(p => `<span style="background:${p.skin.col}">${p.skin.name} ${p.party}</span>`).join('') : '';
   playUI(false); Music.intensity = 0;
   $('#restTitle').textContent = `${run.def.mix ? 'Runde' : 'Track'} ${run.idx + 1} von ${run.tracks.length} geschafft`;
@@ -1892,8 +1957,8 @@ function starsFor(){
 
 const RATING = ['Guter Start!', 'Stark gemacht!', 'Mega Power!', 'LEGENDÄR!'];
 function endRun(partial){
-  if (phase === 'play' && partial){ run.energy.push(S.score - run.trackStart); if (run.n > 1) scoreRound(); }
-  phase = 'results'; Music.stop(); Audio.finish(); S.mult = 1;
+  if (phase === 'play' && partial){ run.energy.push(Math.max(0, S.score - run.trackStart)); if (run.n > 1) scoreRound(); }
+  G.leave(); howto(false); phase = 'results'; Music.stop(); Audio.finish(); S.mult = 1; Photos.pend = null; Photos.run.sort((a, b) => b.weight - a.weight); if (Photos.run.length) Photos.keep();
   renderPbar(false); document.body.classList.remove('arc', 'multi'); nav.cool = 1.5;
   playUI(false); inGameButtons(false); $('#trackbar').classList.remove('on');
   const pulse = run.session.summary(), d = run.def, multi = run.n > 1;
@@ -1915,7 +1980,7 @@ function endRun(partial){
 const winnerText = pl => { const m = Math.max(...pl.map(p => p.pts)), w = pl.filter(p => p.pts === m).map(p => SKINS[p.s].name); return w.length > 1 ? `Unentschieden: ${w.join(' und ')}!` : `${w[0]} gewinnt!`; };
 
 function toHome(){
-  phase = 'home'; Music.stop(); run = null; game = null; S.mult = 1;
+  G.leave(); howto(false); phase = 'home'; Music.stop(); run = null; game = null; S.mult = 1;
   try { speechSynthesis.cancel(); } catch {}
   setPoses(1); renderPbar(false); document.body.classList.remove('arc', 'multi'); nav.cool = 1;
   playUI(false); inGameButtons(false); $('#trackbar').classList.remove('on'); overlay('');
@@ -1924,6 +1989,7 @@ function toHome(){
 }
 function quitRun(){
   if (!run) return toHome();
+  if (phase === 'pose') return endRun(false);
   if ((phase === 'play' || phase === 'rest') && run.session.n >= 45 * SHORT) endRun(true);
   else { Pulse.stop({ discard: true }); toHome(); }
 }
@@ -1940,6 +2006,7 @@ function renderResults(e, res, againDef){
     <div class="rhead"><small>${e.quick ? 'Spiel' : e.players || /^mix/.test(e.id) ? 'Turnier' : 'Kurs'}${e.partial ? ' · abgebrochen' : ''} · ${mmss(e.secs)} min</small>
       <h2>${esc(e.name)}</h2>
       ${e.players ? `<div style="font-weight:800;font-size:22px;margin-top:4px">${winnerText(e.players)}</div>` : e.partial ? '' : `<div class="stars">${[0, 1, 2].map(i => `<span class="${i < e.stars ? '' : 'off'}">⭐</span>`).join('')}</div>`}</div>
+    ${res && Photos.run.length ? `<div class="phs" id="resPh">${phHtml(Photos.run)}</div>` : ''}
     ${e.players ? podiumHtml(e) : ''}
     <div class="big3" ${e.players && !p.avg ? 'style="display:none"' : ''}>
       <div class="tile">${icon('bolt')}<b>${e.energy}</b><span>Energie</span></div>
@@ -1956,6 +2023,7 @@ function renderResults(e, res, againDef){
       : res && run?.stats ? `<div class="panel"><h4>Details</h4>${run.stats.map(([k, v]) => `<div class="tl"><span>${k}</span><b>${v}</b></div>`).join('')}</div>` : ''}
     ${p.estimated && !e.players ? `<p class="note">Der Puls wurde aus deiner Bewegung geschätzt. Für echte Werte verbinde im Profil eine Apple Watch oder einen Bluetooth-Brustgurt.</p>` : ''}
     <div class="row">${res ? `<button class="btn" id="resAgain">Nochmal</button><button class="btn alt" id="resDone">Fertig</button>` : `<button class="btn alt" id="resBack">Zurück</button>`}</div>`;
+  if (res && $('#resPh')) $('#resPh').onclick = ev => { const b = ev.target.closest('button'); if (b) view(Photos.run[+b.dataset.i], 'res'); };
   if (res){
     setTimeout(() => { const b = $('#xpBar'); if (b) b.style.width = res.after.pct * 100 + '%'; }, 250);
     if (res.levelUp) setTimeout(() => Audio.bonus(), 700);
@@ -1993,7 +2061,7 @@ function updateCalib(dt){
     ring(W / 2, H * 0.86, 30, calib / 1.5, C.yellow, 7);
     if (calib < 1.5) return;
     Players.active.forEach(p => p.calibrate());
-    Audio.calibrated(); phase = 'count'; countT = 3.99; lastCount = 4; setTitle(run.def.name); return;
+    Audio.calibrated(); phase = 'count'; countT = game.arcade ? 5.4 : 3.99; lastCount = 4; setTitle(run.def.name); enterWorld(); return;
   }
   const need = run.needsLegs ? body?.core && body.legs : body?.core;
   const msg = !body ? 'Stell dich vor die Kamera'
@@ -2011,7 +2079,7 @@ function updateCalib(dt){
       ankleY: body.feet ? (body.la.y + body.ra.y) / 2 : Math.min(H, body.hp.y + body.T * 1.9)
     };
     Players.all[0].calibrate();
-    Audio.calibrated(); phase = 'count'; countT = 3.99; lastCount = 4; setTitle(run.def.name);
+    Audio.calibrated(); phase = 'count'; countT = game.arcade ? 5.4 : 3.99; lastCount = 4; setTitle(run.def.name); enterWorld();
   }
 }
 // Ruhehaltung nachführen, falls man im Lauf eines Kurses näher kommt oder zur Seite wandert
@@ -2032,7 +2100,7 @@ function coach(dt, z, t){
   const c = run.coach, [lo, hi] = t.zone;
   if (z < lo){ c.above = 0; c.inZone = false; c.below += dt;
     if (c.below > 14){ c.below = 0; say(pick(['Puls hoch, gib Gas!', 'Mehr Tempo, du schaffst das!', 'Größere Bewegungen, Puls nach oben!']));
-      words.push({ text: 'PULS HOCH!', x: W / 2, y: H * 0.16, life: 1.2, max: 1.2, rot: 0, size: 30, color: zoneCol(lo) }); } }
+      words.push({ text: 'PULS HOCH!', x: W / 2, y: Math.max(H * 0.16, 124), life: 1.2, max: 1.2, rot: 0, size: 30, color: zoneCol(lo) }); } }
   else if (z > hi){ c.below = 0; c.inZone = false; c.above += dt;
     if (c.above > 14){ c.above = 0; say(hi <= 2 ? 'Ruhig atmen, Puls runterbringen.' : 'Etwas rausnehmen, kurz durchatmen.'); } }
   else { c.below = c.above = 0;
@@ -2058,7 +2126,7 @@ function updatePulseHud(z, inZone){
 
 // kleines Kamerabild in den Arcade-Spielen: seht ihr euch, sieht euch auch das Spiel
 function drawMirror(){
-  const multi = Players.n > 1, w = multi ? clamp(W * .1, 62, 130) : clamp(W * .13, 72, 130), h = w * .7, x = 12, y = !multi ? H - h - 14 : W > H ? 12 : 100, vw = video.videoWidth || 4, vh = video.videoHeight || 3, k = Math.max(w / vw, h / vh);
+  const multi = Players.n > 1, w = multi ? clamp(W * .1, 62, 130) : clamp(W * .13, 72, 130), h = w * .7, x = 12, y = H - h - 14, vw = video.videoWidth || 4, vh = video.videoHeight || 3, k = Math.max(w / vw, h / vh);
   ctx.save(); roundRect(x, y, w, h, 12); ctx.fillStyle = '#000'; ctx.fill(); ctx.clip(); ctx.translate(x + w, y); ctx.scale(-1, 1); ctx.drawImage(video, (w - vw * k) / 2, (h - vh * k) / 2, vw * k, vh * k); ctx.restore();
   roundRect(x, y, w, h, 12); ctx.lineWidth = 3; ctx.strokeStyle = Players.active.every(p => p.seen) ? 'rgba(255,255,255,.85)' : C.red; ctx.stroke();
 }
@@ -2070,17 +2138,21 @@ function frame(now){
   ctx.save();
   if (shake > 0){ ctx.translate(rand(-1, 1) * shake * 22, rand(-1, 1) * shake * 22); shake = Math.max(0, shake - dt * 1.6); }
   Players.frame(dt);
-  const arcade = phase === 'play' && game.arcade;
-  if (!arcade) drawCamera(phase === 'rest' ? 0.4 : 0.15);
+  const arcade = G.on && (phase === 'play' || phase === 'count');
+  if (arcade) ctx.clearRect(-60, -60, W + 120, H + 120); else drawCamera(phase === 'rest' ? 0.4 : phase === 'pose' ? 0 : 0.15);
   if (phase !== 'calib') Pulse.feedMotion(clamp(motion / 1.8, 0, 1), dt);
 
   if (phase === 'calib'){ updateCalib(dt); }
   else if (phase === 'count'){
-    drawJoints();
+    if (arcade){ G.frame(dt, null); drawMirror(); howto(true); } else drawJoints();
     countT -= dt;
     const n = Math.ceil(countT);
     if (n !== lastCount && n > 0 && n <= 3){ lastCount = n; callout(String(n)); Audio.count(); }
     if (countT <= 0) beginTrack(0);
+  }
+  else if (phase === 'pose'){
+    restT -= dt; const n = Math.ceil(restT); if (n !== lastCount && n >= 1 && n <= 3){ lastCount = n; callout(String(n)); Audio.count(); }
+    if (restT <= 0){ setTitle(''); Photos.last = 0; Photos.snap({ p: Players.all[0], label: run.n > 1 ? 'Die Champions!' : 'Siegerpose!', weight: 99, all: run.n > 1 }); ctx.restore(); endRun(false); requestAnimationFrame(frame); return; }
   }
   else if (phase === 'rest'){
     drawJoints(); adaptBase(dt, true);
@@ -2098,10 +2170,10 @@ function frame(now){
     tLeft -= dt;
     run.session.tick(dt, Pulse.bpm, Pulse.source, t.zone);
     adaptBase(dt, false);
-    game.update(dt);
+    if (arcade) G.frame(dt, game); else game.update(dt);
+    if (arcade && !run.fin && tLeft <= 10 && t.dur >= 30){ run.fin = true; G.big('FINALE! ×2', '#ff6bff'); Music.intensity = 1; Audio.combo(); }
     if (!arcade) drawJoints('rgba(255,255,255,.85)', game.limbs.map(l => LIMB[l].idx[0]));
-    game.draw();
-    if (arcade) drawMirror();
+    if (arcade){ drawMirror(); Photos.tick(); } else game.draw();
     for (const l of game.limbs) drawLimb(l);
     if (Pulse.bpm && run.n === 1) coach(dt, z, t);
     if (performance.now() - lastSeen > 1500) label('Ich sehe dich nicht', W / 2, H * 0.55, 26, C.yellow);
@@ -2110,6 +2182,7 @@ function frame(now){
     // HUD + Watch
     if (S.score !== hudScore){ hudScore = S.score; $('#hScore').textContent = S.score; }
     const tl = Math.max(0, Math.ceil(tLeft));
+    if (arcade) Music.intensity = tLeft < 12 || S.combo >= 5 ? 1 : 0;
     if (tl !== hudTime){ hudTime = tl; $('#hTime').textContent = tl + 's'; }
     if (S.combo !== hudCombo){ hudCombo = S.combo; $('#hCombo').textContent = '×' + S.combo; }
     updatePulseHud(Pulse.bpm ? z : 0, inZone); if (run.n > 1) updatePbar(tl);
@@ -2124,6 +2197,7 @@ function frame(now){
   ctx.restore();
   requestAnimationFrame(frame);
 }
+if (new URLSearchParams(location.search).has('dev')) window.__dev = { G, E, Players, Photos, get phase(){ return phase; }, time(v){ tLeft = v; } };
 
 Pulse.onChange = () => { if ($('#me').classList.contains('on')) renderPulseSetup(); updatePulseCard(); };
 Pulse.init();

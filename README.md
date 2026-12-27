@@ -1,22 +1,24 @@
 # FITTGAME
 
-Eine Bewegungs-Spielkonsole für iPhone, iPad und Fernseher: Die Kamera erkennt bis zu vier Personen, der Körper ist der
-Controller. 28 Spiele, Turniere, Handsteuerung im Menü und dazu Fitness-Kurse mit Live-Puls.
+Eine Bewegungs-Spielkonsole für iPhone, iPad und Fernseher: Du stehst mitten in einer 3D-Welt, siehst sie aus deinen
+Augen und vor dir deinen leuchtenden Schatten, der jede Bewegung mitmacht. Bis zu vier Personen spielen gleichzeitig in
+derselben Welt, und die Kamera fotografiert die besten Momente. Dazu Fitness-Kurse mit Live-Puls.
 Läuft als Web-App im Browser und als native iPhone-/iPad-App mit Apple-Watch-App.
 
 ## Was drin ist
 
-**Spielebibliothek (28 Spiele)**
-| Regal | Spiele | Spieler |
-|---|---|---|
-| Party & Familie | Obst Samurai, Maulwurf Alarm, Farbrausch, Ballon Alarm, Ballon Ballett · Air Hockey | 1–4 · 1–2 |
-| Sport | Torwart Titan, Korb Könige, Kegel Knaller, Elfer Held, Smash Tennis, Sprint Duell, Ski Slalom | 1–4 |
-| Arcade | Dschungel Run, Flatter Flug, Astro Abwehr, Eier Express · Smash Party | 1–4 · 1 |
-| Tanz & Köpfchen | Beat Blitz, Stopptanz, Echo Memory · Pose Match | 1–4 · 1 |
-| Fitness (Kamerabild) | Power Punch, Kick Attack, Wall Dodge, Star Jumps, Knee Sprint, Squat Power | 1 |
+**21 Spiele in 3D (1–4 Spieler)**
+| Regal | Spiele |
+|---|---|
+| Sport | Kegel Knaller, Box Arena, Insel Tennis, Korb Könige, Homerun Insel, Bogen Meister, Torwart Titan, Elfer Held, Ski Abfahrt |
+| Party | Obst Samurai, Loch in der Wand, Schneeballschlacht, Block Knacker, Hammer Alarm, Leck Alarm, Robo Ampel |
+| Abenteuer | Loren Ritt, Wildwasser, Adlerflug, Astro Kanone, Beat Blades |
 
-- **Mehrspieler:** bis zu vier Personen nebeneinander, Plätze von links nach rechts, jede mit eigener Figur (Blitz, Rubi, Kiwi, Sunny).
-- **Party Mix:** Turnier aus 3, 5 oder 8 zufälligen Spielen mit Punkten nach Platzierung und Siegerpodest.
+**8 Fitness-Spiele im Kamerabild (1 Spieler):** Power Punch, Kick Attack, Smash Party, Wall Dodge, Star Jumps, Knee Sprint, Squat Power, Pose Match.
+
+- **Ich-Perspektive:** Die Kamera sitzt hinter deinem Kopf und geht mit, wenn du dich bewegst. Hände haben echte Tiefe (MediaPipe World Landmarks).
+- **Beste Momente:** Bei Strikes, K.o.s, Paraden usw. knipst die Kamera automatisch, am Ende gibt es ein Sieger- bzw. Gruppenfoto. Bilder liegen nur auf dem Gerät (Tab *Fotos*), lassen sich teilen, löschen oder im Profil abschalten.
+- **Party Mix:** Turnier aus 3, 5 oder 8 zufälligen Spielen mit Siegerpodest.
 - **Handsteuerung:** Hand heben, auf einem Knopf etwa eine Sekunde halten. Am Bildschirmrand halten scrollt.
 - **Fernseher:** Gerät quer unter den TV stellen, Bild per AirPlay oder HDMI-Adapter übertragen.
 
@@ -40,7 +42,7 @@ Läuft als Web-App im Browser und als native iPhone-/iPad-App mit Apple-Watch-Ap
 | Quick Burn | ca. 7 min | 7 Tracks, einmal alles |
 | Combat Blast | ca. 12 min | Boxen & Kicken, zwei Puls-Gipfel |
 | Cardio Attack | ca. 12 min | Springen, Sprinten, Ausweichen |
-| Arcade Cardio | ca. 9 min | 8 Arcade-Spiele als Workout |
+| Arcade Cardio | ca. 9 min | 8 3D-Spiele als Workout |
 | HIIT Storm | ca. 10 min | 8 × 40 s Vollgas, 20 s Pause |
 | Flow & Reset | ca. 5 min | Posen, Balance, langsame Squats |
 
@@ -84,8 +86,11 @@ Restzeit, Energie und Zielzone zurück; die Watch zeigt das an und tippt dir ans
 | `js/pulse.js` | Profil, Zonen, Pulsquellen, Aufzeichnung, Kalorien |
 | `js/courses.js` | Kurse und Tracks |
 | `js/players.js` | Zuordnung von bis zu 4 Personen, Sprünge, Schritte, Handzeiger |
-| `js/arcade.js` | Spielwelten, Figuren, Punkte |
-| `js/games-a.js`, `js/games-b.js` | die 20 Arcade-Spiele |
+| `js/world.js` | 3D-Engine (three.js): Welten, Schatten-Avatar, Ich-Kamera, Zeitlupe, Partikel |
+| `js/g3d-sport.js`, `js/g3d-action.js` | die 21 3D-Spiele |
+| `js/photos.js` | Schnappschüsse, Album, Teilen |
+| `js/arcade.js` | 2D-Figuren und Punkte-Helfer |
+| `assets/thumbs/` | Vorschaubilder aus echten Spielszenen |
 | `js/progress.js` | XP, Level, Serie, Verlauf |
 | `ios/App/App/FittPulsePlugin.swift` | Brücke Watch / Health / Bluetooth → Spiel |
 | `ios/App/FittWatch/` | watchOS-App (SwiftUI, HealthKit-Workout) |

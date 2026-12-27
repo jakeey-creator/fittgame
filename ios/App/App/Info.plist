@@ -55,6 +55,8 @@
 	<string>FITTGAME speichert deine Kurse als Trainings in Apple Health.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>FITTGAME verbindet sich per Bluetooth mit deinem Pulsgurt, um die Herzfrequenz live anzuzeigen.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>FITTGAME sichert auf deinen Wunsch Fotos deiner besten Spielmomente in deiner Mediathek.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>FITTGAME nutzt die Kamera, um deine Bewegungen zu erkennen. Das Video bleibt auf deinem Gerät und wird nicht gespeichert oder hochgeladen.</string>
 </dict>

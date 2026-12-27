@@ -20,18 +20,18 @@ export const COURSES = [
     ]
   },
   {
-    id: 'arcade', name: 'Arcade Cardio', tag: 'Schwitzen in Spielwelten', focus: 'Spaß & Ausdauer', intensity: 2, rest: 10,
+    id: 'arcade', name: 'Arcade Cardio', tag: 'Schwitzen in 3D-Welten', focus: 'Spaß & Ausdauer', intensity: 2, rest: 10,
     grad: ['#8b5cff', '#ff4fa3'], icon: 'star',
-    desc: 'Acht Arcade-Spiele als Workout: rennen, springen, fliegen, abwehren.',
+    desc: 'Acht 3D-Spiele als Workout: boxen, springen, rennen, fliegen.',
     tracks: [
-      t('freeze', 50, [1, 2], 'Warm tanzen', 'Tanz dich locker, bei Stopp einfrieren.'),
+      t('mole', 45, [1, 2], 'Aufwärmen', 'Locker mit beiden Hämmern.'),
       t('slice', 55, [2, 3], 'Obst Samurai', 'Große, schnelle Schläge!'),
-      t('race', 50, [3, 4], 'Sprint Duell', 'Knie hoch, überhol die Bots!'),
       t('keeper', 55, [3, 4], 'Im Tor', 'Strecken und springen!'),
-      t('flap', 55, [3, 4], 'Flatter Flug', 'Kräftig mit den Armen schlagen.'),
-      t('jungle', 70, [4, 5], 'Dschungel-Gipfel', 'Springen, ducken, ausweichen!'),
-      t('keepy', 55, [3, 4], 'Ballon Ballett', 'Alles in der Luft halten.'),
-      t('echo', 50, [1, 2], 'Cool-down', 'Ruhig atmen und merken.')
+      t('boxing', 70, [3, 4], 'Box Arena', 'Schlagen, ducken, kontern!'),
+      t('mine', 70, [4, 5], 'Loren-Gipfel', 'Ducken, springen, ausweichen!'),
+      t('freeze', 60, [3, 5], 'Robo Ampel', 'Knie hoch und Vollgas!'),
+      t('blocks', 60, [3, 4], 'Block Knacker', 'Bleib in Bewegung!'),
+      t('fly', 55, [1, 2], 'Cool-down', 'Ausbreiten und gleiten.')
     ]
   },
   {
